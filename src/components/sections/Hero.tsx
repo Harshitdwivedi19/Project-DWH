@@ -15,13 +15,13 @@ import { Section } from "@/components/shared/section";
 
 export default function Hero() {
   return (
-    <Section className="relative overflow-hidden bg-gradient-to-b from-[#F8F6F2] to-white">
+    <Section className="relative overflow-hidden bg-background">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
 
-          <Badge>🚀 Modern Technology Partner</Badge>
+          <Badge>Modern Technology Partner</Badge>
 
-          <h1 className="mt-8 text-5xl font-bold leading-tight lg:text-7xl">
+          <h1 className="mt-8 text-5xl font-bold leading-tight text-foreground lg:text-7xl">
             Building Digital
             <span className="block text-primary">Solutions</span>
             for Modern Businesses

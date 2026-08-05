@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
-import Navbar from "@/components/layout/Navbar";
+
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/Footer";
 
 const inter = Inter({
@@ -26,12 +28,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${outfit.variable} antialiased`}>
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.variable} ${outfit.variable} bg-background text-foreground transition-colors duration-300`}>
+  <ThemeProvider
+  attribute="class"
+  defaultTheme="light"
+  enableSystem={false} >
+
+    <Navbar />
+
+    {children}
+
+    <Footer />
+
+  </ThemeProvider>
+</body>
     </html>
   );
 }
