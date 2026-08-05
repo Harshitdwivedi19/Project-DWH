@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
 
-// 👇 Add the services array here, outside the Hero function
-const services = [
-  "🌐 Web Development",
-  "🤖 AI Solutions",
-  "☁️ Cloud Services",
-  "🔒 Cyber Security",
-];
+// // 👇 Add the services array here, outside the Hero function
+// const services = [
+//   "🌐 Web Development",
+//   "🤖 AI Solutions",
+//   "☁️ Cloud Services",
+//   "🔒 Cyber Security",
+// ];
 
 export default function Hero() {
   return (
@@ -44,7 +44,7 @@ export default function Hero() {
           </div>
 
           {/* 👇 Paste the service chips here */}
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-4 border-y border-[#E1DCC9] py-8">
+          {/* <div className="mt-16 flex flex-wrap items-center justify-center gap-4 border-y border-[#E1DCC9] py-8">
             {services.map((service) => (
               <div
                 key={service}
@@ -53,7 +53,7 @@ export default function Hero() {
                 {service}
               </div>
             ))}
-          </div>
+          </div> */}
 
         </div>
       </Container>
