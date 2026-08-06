@@ -1,37 +1,221 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 DWH Tech Solutions
 
-## Getting Started
+A modern, responsive, and high-performance technology company website built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-First, run the development server:
+The project showcases DWH Tech Solutions' services, development process, and company values through a clean, minimal, and interactive user experience inspired by modern design principles.
+
+---
+
+## 🌐 Overview
+
+DWH Tech Solutions is a software development company focused on delivering modern digital solutions for businesses.
+
+This website is designed to provide a premium user experience while maintaining excellent performance, accessibility, and scalability.
+
+---
+
+## ✨ Features
+
+- 🎨 Modern minimal UI/UX
+- 🌙 Light & Dark Theme
+- 📱 Fully Responsive Design
+- ⚡ Optimized with Next.js App Router
+- 🎭 Smooth Animations using Framer Motion
+- 🧩 Reusable Component Architecture
+- 📄 Multi-page Layout
+- 🚀 SEO Friendly Structure
+- 🔥 Fast Performance
+- ♿ Accessibility Focused
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+### UI & Icons
+
+- Lucide React
+- next-themes
+
+### Development
+
+- ESLint
+- Turbopack
+- npm
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+│
+├── app/
+│   ├── page.tsx
+│   ├── about/
+│   ├── services/
+│   ├── portfolio/
+│   ├── blog/
+│   └── contact/
+│
+├── components/
+│   ├── layout/
+│   ├── pages/
+│   ├── providers/
+│   ├── shared/
+│   └── ui/
+│
+├── lib/
+└── styles/
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yourusername/dwh-tech-solutions.git
+```
+
+---
+
+### Navigate to the Project
+
+```bash
+cd dwh-tech-solutions
+```
+
+---
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+### Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📦 Production Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run the production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📜 Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Project-DWH
+```bash
+npm run dev
+```
+
+Starts the development server.
+
+```bash
+npm run build
+```
+
+Creates the production build.
+
+```bash
+npm run start
+```
+
+Runs the production server.
+
+```bash
+npm run lint
+```
+
+Runs ESLint checks.
+
+---
+
+## 🎯 Project Goals
+
+- Build a modern company website
+- Showcase software development services
+- Deliver an exceptional user experience
+- Maintain scalable architecture
+- Achieve high Lighthouse scores
+- Keep the design clean and minimal
+
+---
+
+## 📄 Pages
+
+- 🏠 Home
+- 👨‍💼 About
+- 💼 Services
+- 📁 Portfolio
+- 📰 Blog
+- 📞 Contact
+
+---
+
+## 🎨 Design Principles
+
+- Minimalism
+- Performance First
+- Responsive Design
+- Accessibility
+- Component Reusability
+- Modern Typography
+- Smooth Motion
+- Consistent Design System
+
+---
+
+## 🔮 Future Improvements
+
+- Portfolio Showcase
+- Blog CMS Integration
+- Contact Form Backend
+- Email Integration
+- Testimonials
+- Case Studies
+- SEO Enhancements
+- Performance Optimizations
+
+---
+
+## 👨‍💻 Author
+
+**DWH Tech Solutions**
+
+Building modern digital experiences through innovative software development.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
