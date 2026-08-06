@@ -1,15 +1,15 @@
-export default function ServicesPage() {
-  return (
-    <main className="min-h-screen bg-background pt-40">
-      <div className="mx-auto max-w-7xl px-6">
-        <h1 className="text-5xl font-bold text-foreground">
-          contact
-        </h1>
+import ContactHero from "@/components/pages/ContactHero";
+import ContactSection from "@/components/pages/contact/ContactSection";
+import ContactFAQ from "@/components/pages/contact/ContactFAQ";
 
-        <p className="mt-6 text-muted-foreground">
-          Coming Soon...
-        </p>
-      </div>
-    </main>
+export default function ContactPage() {
+  return (
+    <>
+      <ContactHero />
+
+      <ContactSection />
+
+      <ContactFAQ />
+    </>
   );
 }

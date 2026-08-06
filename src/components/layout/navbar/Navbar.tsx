@@ -1,7 +1,6 @@
 "use client";
 
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
-
 import {
   Sheet,
   SheetContent,
@@ -182,7 +181,9 @@ text-primary-foreground
       hover:bg-primary/90
     "
   >
-    Free Consultation
+    <Link href="/contact">
+    Book a Consultation
+  </Link>
   </Button>
 </div>
 

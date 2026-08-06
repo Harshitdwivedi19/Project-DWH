@@ -10,7 +10,7 @@ export default function ServicesPage() {
         badge="Our Services"
         title="Technology solutions built for modern businesses."
         description="From websites and custom software to AI-powered automation, we design, develop, and deliver digital solutions that help businesses grow with confidence."
-        primaryButton="Book Free Consultation"
+        primaryButton="Book a Consultation"
         secondaryButton="View Portfolio"
       />
 

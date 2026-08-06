@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-
+import Link from "next/link";
 import { Badge } from "@/components/shared/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
@@ -34,7 +34,9 @@ export default function Hero() {
 
           <div className="mt-10 flex justify-center gap-4 flex-wrap">
             <Button size="lg">
-              Free Consultation
+              <Link href="/contact">
+                Book a Consultation
+              </Link>
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
 

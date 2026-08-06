@@ -38,12 +38,14 @@ export default function PageHero({
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
 
-            <Link href="/contact">
+            
               <Button size="lg">
+                <Link href="/contact">
                 {primaryButton}
                 <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
               </Button>
-            </Link>
+            
 
             <Link href="/portfolio">
               <Button variant="outline" size="lg">
