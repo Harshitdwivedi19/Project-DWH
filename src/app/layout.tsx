@@ -29,20 +29,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${outfit.variable} bg-background text-foreground transition-colors duration-300`}>
-  <ThemeProvider
-  attribute="class"
-  defaultTheme="light"
-  enableSystem={false} >
-
-    <Navbar />
-
-    {children}
-
-    <Footer />
-
-  </ThemeProvider>
-</body>
-    </html>
+  <body
+    className={`${inter.variable} ${outfit.variable} bg-background text-foreground`}
+  >
+    <ThemeProvider>
+      <Navbar />
+      {children}
+      <Footer />
+    </ThemeProvider>
+  </body>
+</html>
   );
 }
