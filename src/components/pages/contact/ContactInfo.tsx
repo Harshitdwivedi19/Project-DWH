@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-
 import { contactInfo } from "./ContactData";
 
 export default function ContactInfo() {
@@ -21,10 +20,9 @@ export default function ContactInfo() {
       transition={{
         duration: 0.6,
       }}
-      className="space-y-6"
+      className="space-y-8"
     >
       {/* Contact Information */}
-
       <div
         className="
           rounded-[32px]
@@ -32,6 +30,8 @@ export default function ContactInfo() {
           border-border
           bg-white
           p-8
+          sm:p-10
+          lg:p-12
           dark:bg-[#0D0D0D]
         "
       >
@@ -50,30 +50,40 @@ export default function ContactInfo() {
             return (
               <div
                 key={item.title}
-                className="flex items-start gap-4"
+                className="flex items-start gap-5"
               >
                 <div
                   className="
                     flex
-                    h-12
-                    w-12
+                    h-14
+                    w-14
+                    shrink-0
                     items-center
                     justify-center
-                    rounded-xl
+                    rounded-2xl
                     bg-primary/10
                   "
                 >
-                  <Icon className="h-6 w-6 text-primary" />
+                  <Icon className="h-7 w-7 text-primary" />
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-foreground">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-foreground text-lg">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 text-muted-foreground">
-                    {item.value}
-                  </p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="text-muted-foreground hover:text-primary transition-colors leading-relaxed block font-medium"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="text-muted-foreground leading-relaxed">
+                      {item.value}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -82,7 +92,6 @@ export default function ContactInfo() {
       </div>
 
       {/* Response Time */}
-
       <div
         className="
           rounded-[32px]
@@ -90,6 +99,7 @@ export default function ContactInfo() {
           border-primary/20
           bg-primary/5
           p-8
+          sm:p-10
         "
       >
         <h3 className="text-xl font-semibold text-foreground">

@@ -132,7 +132,7 @@ export default function WhatWeBuild() {
                 className={`h-3 rounded-full transition-all duration-300 ${
                   active === index
                     ? "w-10 bg-primary"
-                    : "w-3 bg-[#E1DCC9]"
+                    : "w-3 bg-muted-foreground/30"
                 }`}
               />
             ))}

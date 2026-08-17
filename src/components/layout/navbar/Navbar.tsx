@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import {
   Sheet,
@@ -8,77 +9,67 @@ import {
 } from "@/components/ui/sheet";
 
 import ThemeToggle from "@/components/ThemeToggle";
-import { Menu} from "lucide-react";
+import { Menu, ArrowRight } from "lucide-react";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
 import { navigation } from "@/config/navigation";
 import NavLink from "./NavLink";
-
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const { isScrolled, isVisible } = useScrollDirection();
+  const pathname = usePathname();
+  const is3DPage = pathname === "/3d";
+
+  // Suppress public navigation bar on all admin portal routes
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <header
-  className={`
-    fixed
-    inset-x-0
-    top-0
-    z-50
-    transition-transform
-    duration-300
-    ${
-      isVisible
-        ? "translate-y-0"
-        : "-translate-y-full"
-    }
-  `}
->
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300",
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      )}
+    >
       <div
-  className={`
-    mx-auto
-    flex
-    max-w-7xl
-    items-center
-    justify-between
-    px-6
-    transition-all
-    duration-300
-    ${
-      isScrolled
-  ? "mt-4 rounded-full border border-border/20 bg-background/30 shadow-lg backdrop-blur-3xl py-3"
-  : "py-5"
-    }
-  `}
->
-
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-300",
+          isScrolled
+            ? is3DPage
+              ? "mt-4 rounded-full border border-cyan-500/40 bg-slate-950/90 shadow-[0_0_30px_rgba(6,182,212,0.3)] backdrop-blur-3xl py-3 text-white"
+              : "mt-4 rounded-full border border-border/20 bg-background/40 shadow-lg backdrop-blur-3xl py-3"
+            : "py-5"
+        )}
+      >
         {/* Logo */}
         <Link href="/" className="flex flex-col">
-          <span className="text-3xl font-bold tracking-tight text-foreground">
+          <span className={cn(
+            "text-3xl font-bold tracking-tight",
+            is3DPage ? "text-white" : "text-foreground"
+          )}>
             DWH
           </span>
 
-          <span className="-mt-1 text-xs uppercase tracking-[0.35em] text-muted-foreground">
+          <span className={cn(
+            "-mt-1 text-xs uppercase tracking-[0.35em]",
+            is3DPage ? "text-cyan-400 font-semibold" : "text-muted-foreground"
+          )}>
             TECH SOLUTIONS
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav
-  className="
-    hidden
-    lg:flex
-    items-center
-    rounded-full
-    border
-    border-border/20
-    bg-background/20
-    p-2
-    backdrop-blur-3xl
-  "
->
+          className={cn(
+            "hidden lg:flex items-center rounded-full border p-2 backdrop-blur-3xl",
+            is3DPage
+              ? "border-cyan-500/30 bg-slate-950/80 shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+              : "border-border/20 bg-background/20"
+          )}
+        >
           {navigation.map((item) => (
             <NavLink
               key={item.href}
@@ -89,110 +80,84 @@ export default function Navbar() {
           ))}
         </nav>
 
-{/* Right Side */}
+        {/* Right Side */}
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
 
-<div className="flex items-center gap-3">
-<ThemeToggle />
-  {/* Desktop CTA */}
-
-  <Button
-    className="
-      group
-      hidden
-      lg:flex
-      rounded-full
-      px-6
-      py-6
-      bg-primary
-text-primary-foreground
-      transition-all
-      duration-300
-      hover:bg-[#1F150C]
-      hover:bg-primary/90
-    "
-  >
-    Free Consultation
-
-    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-  </Button>
-
-  {/* Mobile Menu */}
-
-  <Sheet>
-
-    <SheetTrigger
-  render={
-    <Button
-      variant="ghost"
-      size="icon"
-      className="lg:hidden rounded-full"
-    />
-  }
->
-  <Menu className="h-6 w-6" />
-</SheetTrigger>
-
-    <SheetContent
-  side="right"
-  className="
-w-full
-border-none
-bg-background/20
-backdrop-blur-3xl
-"
->
-  <div className="flex h-full flex-col">
-
-    {/* Center Navigation */}
-    <div className="flex flex-1 items-center justify-center">
-      <nav className="flex flex-col items-center gap-8">
-
-        {navigation.map((item) => (
+          {/* Desktop CTA */}
           <Link
-            key={item.href}
-            href={item.href}
-            className="
-              text-3xl
-              font-medium
-              tracking-tight
-              transition-colors
-              text-foreground
-              hover:text-primary
-            "
+            href="/contact"
+            className={cn(
+              buttonVariants({ variant: "default", size: "default" }),
+              "hidden lg:inline-flex",
+              is3DPage && "bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.5)]"
+            )}
           >
-            {item.label}
+            <span>Free Consultation</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1" />
           </Link>
-        ))}
 
-      </nav>
-    </div>
+          {/* Mobile Menu */}
+          <Sheet>
+            <SheetTrigger
+              render={
+                <button
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "icon" }),
+                    "lg:hidden"
+                  )}
+                  aria-label="Open mobile navigation menu"
+                >
+                  <Menu className={cn("h-6 w-6", is3DPage ? "text-white" : "text-foreground")} />
+                </button>
+              }
+            />
 
-    {/* Bottom CTA */}
-    <div className="flex justify-center pb-8">
-  <Button
-    className="
-      h-12
-      w-60
-      rounded-full
-      bg-primary
-text-primary-foreground
-      transition-all
-      duration-300
-      hover:bg-primary/90
-    "
-  >
-    <Link href="/contact">
-    Book a Consultation
-  </Link>
-  </Button>
-</div>
+            <SheetContent
+              side="right"
+              className={cn(
+                "w-full border-none backdrop-blur-3xl",
+                is3DPage ? "bg-slate-950/95 text-white" : "bg-background/90"
+              )}
+            >
+              <div className="flex h-full flex-col">
 
-  </div>
-</SheetContent>
+                {/* Center Navigation */}
+                <div className="flex flex-1 items-center justify-center">
+                  <nav className="flex flex-col items-center gap-8">
+                    {navigation.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={cn(
+                          "text-3xl font-medium tracking-tight transition-colors",
+                          is3DPage ? "text-white hover:text-cyan-400" : "text-foreground hover:text-primary"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
 
-  </Sheet>
+                {/* Bottom CTA */}
+                <div className="flex justify-center pb-8">
+                  <Link
+                    href="/contact"
+                    className={cn(
+                      buttonVariants({ variant: "default", size: "lg" }),
+                      "w-64 justify-center",
+                      is3DPage && "bg-cyan-400 text-slate-950 font-bold hover:bg-cyan-300"
+                    )}
+                  >
+                    <span>Book a Consultation</span>
+                  </Link>
+                </div>
 
-</div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

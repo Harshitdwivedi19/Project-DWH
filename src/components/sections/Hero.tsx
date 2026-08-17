@@ -1,30 +1,22 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/shared/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
-
-// // 👇 Add the services array here, outside the Hero function
-// const services = [
-//   "🌐 Web Development",
-//   "🤖 AI Solutions",
-//   "☁️ Cloud Services",
-//   "🔒 Cyber Security",
-// ];
+import { GlowText } from "@/components/shared/glow-text";
+import { cn } from "@/lib/utils";
 
 export default function Hero() {
   return (
-    <Section className="relative overflow-hidden bg-background">
+    <Section className="relative overflow-hidden bg-background pt-36 pb-20">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
 
           <Badge>Modern Technology Partner</Badge>
 
-          <h1 className="mt-8 text-5xl font-bold leading-tight text-foreground lg:text-7xl">
-            Building Digital
-            <span className="block text-primary">Solutions</span>
-            for Modern Businesses
+          <h1 className="mt-8 text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-7xl">
+            <GlowText>Building Digital Solutions for Modern Businesses</GlowText>
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
@@ -32,30 +24,22 @@ export default function Hero() {
             software, AI solutions, cloud infrastructure, and digital products.
           </p>
 
-          <div className="mt-10 flex justify-center gap-4 flex-wrap">
-            <Button size="lg">
-              <Link href="/contact">
-                Book a Consultation
-              </Link>
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+          <div className="mt-10 flex items-center justify-center gap-4 flex-wrap">
+            <Link
+              href="/contact"
+              className={cn(buttonVariants({ variant: "default", size: "lg" }))}
+            >
+              <span>Book a Consultation</span>
+              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover/button:translate-x-1" />
+            </Link>
 
-            <Button variant="outline" size="lg">
-              Explore Services
-            </Button>
+            <Link
+              href="/services"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            >
+              <span>Explore Services</span>
+            </Link>
           </div>
-
-          {/* 👇 Paste the service chips here */}
-          {/* <div className="mt-16 flex flex-wrap items-center justify-center gap-4 border-y border-[#E1DCC9] py-8">
-            {services.map((service) => (
-              <div
-                key={service}
-                className="rounded-full border border-[#E1DCC9] bg-white px-6 py-3 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg"
-              >
-                {service}
-              </div>
-            ))}
-          </div> */}
 
         </div>
       </Container>

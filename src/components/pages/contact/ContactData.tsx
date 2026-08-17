@@ -9,12 +9,14 @@ export const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    value: "hello@dwhtechsolutions.com",
+    value: "dharshit1909@gmail.com",
+    href: "mailto:dharshit1909@gmail.com",
   },
   {
     icon: Phone,
     title: "Phone",
-    value: "+91 XXXXX XXXXX",
+    value: "+91 7404028626",
+    href: "tel:+917404028626",
   },
   {
     icon: MapPin,

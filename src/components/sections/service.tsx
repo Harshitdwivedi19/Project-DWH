@@ -2,16 +2,16 @@ import {
   Globe,
   Bot,
   Cloud,
-  ShieldCheck,
+  Palette,
   Smartphone,
   BriefcaseBusiness,
   ArrowRight,
 } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@/components/shared/badge";
 import { Container } from "@/components/shared/container";
 import { Section } from "@/components/shared/section";
-import { Button } from "@/components/ui/button";
 
 const services = [
   {
@@ -39,10 +39,10 @@ const services = [
       "Reliable deployments, cloud infrastructure, and DevOps solutions for growing businesses.",
   },
   {
-    icon: ShieldCheck,
-    title: "Cyber Security",
+    icon: Palette,
+    title: "UI/UX Design",
     description:
-      "Security-first development and best practices to protect your applications and data.",
+      "Intuitive user interfaces and engaging digital experiences crafted for conversion and retention.",
   },
   {
     icon: BriefcaseBusiness,
@@ -54,50 +54,52 @@ const services = [
 
 export default function Services() {
   return (
-    <Section>
+    <Section className="py-24 bg-background border-t border-border/40">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <Badge>Our Services</Badge>
 
-          <h2 className="mt-6 text-4xl font-bold">
+          <h2 className="mt-6 text-4xl font-bold text-foreground sm:text-5xl">
             Digital Solutions Built Around Your Business
           </h2>
 
           <p className="mt-6 text-lg text-muted-foreground">
             From websites and AI solutions to cloud infrastructure and
-            cybersecurity, we help businesses leverage modern technology with
+            custom design, we help businesses leverage modern technology with
             confidence.
           </p>
         </div>
 
-        <div className="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
 
             return (
               <div
                 key={service.title}
-                className="group rounded-3xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-xl"
+                className="group rounded-3xl border border-border bg-card p-8 transition-all duration-300 hover:-translate-y-2 hover:border-primary hover:shadow-xl flex flex-col justify-between"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-                  <Icon className="h-7 w-7 text-primary" />
+                <div>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+                    <Icon className="h-7 w-7 text-primary" />
+                  </div>
+
+                  <h3 className="mt-6 text-2xl font-semibold text-foreground">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-4 leading-7 text-muted-foreground">
+                    {service.description}
+                  </p>
                 </div>
 
-                <h3 className="mt-6 text-2xl font-semibold">
-                  {service.title}
-                </h3>
-
-                <p className="mt-4 leading-7 text-muted-foreground">
-                  {service.description}
-                </p>
-
-                <Button
-                  variant="ghost"
-                  className="mt-6 p-0 text-primary hover:bg-transparent"
+                <Link
+                  href="/services"
+                  className="mt-8 inline-flex items-center text-sm font-semibold text-primary hover:underline gap-1.5 group/link"
                 >
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+                  <span>Learn More</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+                </Link>
               </div>
             );
           })}

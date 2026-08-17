@@ -19,6 +19,10 @@ export const navigation: NavItem[] = [
     href: "/about",
   },
   {
+    label: "3D Experience",
+    href: "/3d",
+  },
+  {
     label: "Portfolio",
     href: "/portfolio",
   },

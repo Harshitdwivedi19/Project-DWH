@@ -65,7 +65,7 @@ export default function ServicesGrid() {
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Whether you're launching a startup, modernizing an existing system,
+            Whether you&apos;re launching a startup, modernizing an existing system,
             or scaling your operations, we provide end-to-end digital solutions
             tailored to your business.
           </p>

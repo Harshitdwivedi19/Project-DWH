@@ -21,16 +21,16 @@ export default function ContactHero() {
           </Badge>
 
           <h1 className="mt-8 text-5xl font-bold leading-tight text-foreground lg:text-7xl">
-            Let's Build Something
+            Let&apos;s Build Something
             <span className="block text-primary">
               Great Together.
             </span>
           </h1>
 
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
-            Whether you're planning a website, custom software,
+            Whether you&apos;re planning a website, custom software,
             AI-powered solutions, cloud infrastructure, or intelligent
-            chatbot automation, we'd love to hear about your project.
+            chatbot automation, we&apos;d love to hear about your project.
           </p>
 
         </div>

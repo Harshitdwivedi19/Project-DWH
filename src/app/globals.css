@@ -53,68 +53,69 @@
   --background: #F8F6F2;
   --foreground: #1F150C;
 
-  --card: #FCFBF8;
-  --card-foreground: #000000;
+  --card: #FFFFFF;
+  --card-foreground: #1F150C;
 
-  --popover: #FCFBF8;
-  --popover-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #1F150C;
 
   --primary: #412D15;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #FFFFFF;
 
   --secondary: #E1DCC9;
   --secondary-foreground: #1F150C;
 
-  --muted: #F7F4ED;
-  --muted-foreground: #6B7280;
+  --muted: #F4F1EA;
+  --muted-foreground: #5A5248;
 
   --accent: #E1DCC9;
   --accent-foreground: #1F150C;
 
-  --border: #E1DCC9;
-  --input: #E1DCC9;
+  --border: #E8E1CF;
+  --input: #E8E1CF;
 
   --ring: #412D15;
 
   --radius: 0.75rem;
 }
 
+/* Dark Mode - Harmonized Warm Silver & Obsidian Theme */
 .dark {
-  --background: #000000;
-  --foreground: #E1DCC9;
+  --background: #050505;
+  --foreground: #F5F3EF;
 
-  --card: #1F150C;
-  --card-foreground: #E1DCC9;
+  --card: #0D0D0D;
+  --card-foreground: #F5F3EF;
 
-  --popover: #1F150C;
-  --popover-foreground: #E1DCC9;
+  --popover: #0D0D0D;
+  --popover-foreground: #F5F3EF;
 
-  --primary: #412D15;
-  --primary-foreground: #E1DCC9;
+  --primary: #E1DCC9;
+  --primary-foreground: #1F150C;
 
-  --secondary: #2A1D10;
+  --secondary: #1F150C;
   --secondary-foreground: #E1DCC9;
 
-  --muted: #1F150C;
-  --muted-foreground: #C8BFAE;
+  --muted: #121212;
+  --muted-foreground: #A8A092;
 
   --accent: #E1DCC9;
-  --accent-foreground: #000000;
+  --accent-foreground: #1F150C;
 
-  --border: #412D15;
-  --input: #412D15;
+  --border: rgba(225, 220, 201, 0.15);
+  --input: rgba(225, 220, 201, 0.18);
 
   --ring: #E1DCC9;
 
   --destructive: #ef4444;
 
-  --sidebar: #000000;
-  --sidebar-foreground: #E1DCC9;
-  --sidebar-primary: #412D15;
-  --sidebar-primary-foreground: #E1DCC9;
-  --sidebar-accent: #1F150C;
-  --sidebar-accent-foreground: #E1DCC9;
-  --sidebar-border: #412D15;
+  --sidebar: #050505;
+  --sidebar-foreground: #F5F3EF;
+  --sidebar-primary: #E1DCC9;
+  --sidebar-primary-foreground: #1F150C;
+  --sidebar-accent: #121212;
+  --sidebar-accent-foreground: #F5F3EF;
+  --sidebar-border: rgba(225, 220, 201, 0.15);
   --sidebar-ring: #E1DCC9;
 }
 
@@ -122,16 +123,142 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-  @apply bg-background text-foreground transition-colors duration-300;
-}
   html {
-    @apply font-sans;
+    font-size: clamp(14px, 0.45vw + 12px, 18px);
+    @apply font-sans text-slate-100 antialiased;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
   }
 }
 
-/* Hide horizontal scrollbar */
+/* Dynamic Fluid Typography Utilities */
+.text-fluid-xs {
+  font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  line-height: 1.4;
+}
 
+.text-fluid-sm {
+  font-size: clamp(0.875rem, 0.82rem + 0.3vw, 1rem);
+  line-height: 1.5;
+}
+
+.text-fluid-base {
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.text-fluid-lg {
+  font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.text-fluid-xl {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.65rem);
+  line-height: 1.4;
+}
+
+/* High-Legibility Solid Text for Dark Mode Headings */
+.silver-glow {
+  color: #F5F3EF;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E1DCC9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 16px rgba(225, 220, 201, 0.25);
+}
+
+/* Per-Character Interactive Letter Hover Glow */
+.glow-char {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              text-shadow 0.2s ease,
+              -webkit-text-fill-color 0.2s ease,
+              filter 0.2s ease,
+              color 0.2s ease;
+  will-change: transform, text-shadow;
+}
+
+/* Light Mode - Warm Bronze Shimmer & Soft Glow on Letter Hover */
+.glow-char:hover {
+  transform: translateY(-3px) scale(1.22);
+  color: #412D15 !important;
+  -webkit-text-fill-color: #412D15 !important;
+  text-shadow:
+    0 0 12px rgba(65, 45, 21, 0.35),
+    0 0 25px rgba(225, 220, 201, 0.6) !important;
+  filter: drop-shadow(0 0 8px rgba(65, 45, 21, 0.3));
+  z-index: 10;
+  position: relative;
+}
+
+/* Dark Mode - Warm Platinum Silver Glow on Letter Hover */
+.dark .glow-char:hover {
+  transform: translateY(-3px) scale(1.22);
+  -webkit-text-fill-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  text-shadow:
+    0 0 15px #FFFFFF,
+    0 0 30px rgba(225, 220, 201, 0.95),
+    0 0 50px rgba(225, 220, 201, 0.7),
+    0 0 75px rgba(225, 220, 201, 0.4) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+  z-index: 20;
+  position: relative;
+}
+
+/* Enforced Silver Glow for Dark Pages (/3d) across Light & Dark Theme Toggle */
+.silver-hover-force .glow-char:hover {
+  transform: translateY(-3px) scale(1.22);
+  -webkit-text-fill-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  text-shadow:
+    0 0 15px #FFFFFF,
+    0 0 30px rgba(255, 255, 255, 0.95),
+    0 0 50px rgba(34, 211, 238, 0.8),
+    0 0 75px rgba(34, 211, 238, 0.5) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+  z-index: 20;
+  position: relative;
+}
+
+/* Ensure inline text spans inside glowing silver headings remain legible */
+.dark h1 *,
+.dark h2 *,
+.dark h3 *,
+.dark h4 * {
+  -webkit-text-fill-color: initial;
+}
+
+/* Glowing Primary Highlights */
+.bg-primary {
+  transition: box-shadow 0.3s ease;
+}
+
+.bg-primary:hover {
+  box-shadow: 0 0 25px rgba(65, 45, 21, 0.3), 0 8px 20px -4px rgba(65, 45, 21, 0.2);
+}
+
+.dark .bg-primary {
+  background-color: #E1DCC9;
+  color: #1F150C;
+  box-shadow: 0 0 20px rgba(225, 220, 201, 0.3);
+}
+
+.dark .bg-primary:hover {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 15px rgba(225, 220, 201, 0.5);
+}
+
+.dark .text-primary {
+  color: #F5F3EF;
+  text-shadow: 0 0 12px rgba(225, 220, 201, 0.4);
+  transition: text-shadow 0.3s ease;
+}
+
+.dark .text-primary:hover {
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.9), 0 0 40px rgba(225, 220, 201, 0.6);
+}
+
+/* Hide horizontal scrollbar */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
