@@ -282,3 +282,53 @@ html { font-family: var(--font-inter), Arial, sans-serif; }
 .dark .text-primary, .dark .text-primary:hover { text-shadow: none; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+
+/* Contemporary studio identity */
+:root { --background:#f5f5f3; --foreground:#17191b; --card:#fff; --card-foreground:#17191b; --muted:#e9ebeb; --muted-foreground:#555b61; --primary:#20262c; --primary-foreground:#fff; --secondary:#e4e8eb; --secondary-foreground:#17191b; --accent:#dbe3ea; --accent-foreground:#17191b; --border:#d8dce0; --input:#d8dce0; --ring:#647b91; }
+.dark { --background:#101214; --foreground:#f1f3f5; --card:#191c20; --card-foreground:#f1f3f5; --muted:#22262b; --muted-foreground:#adb5bf; --primary:#dbe4ee; --primary-foreground:#101214; --secondary:#252b31; --secondary-foreground:#f1f3f5; --accent:#303a45; --accent-foreground:#f1f3f5; --border:#343a42; --input:#343a42; --ring:#a4bad0; }
+.dark .bg-primary { background:var(--primary);color:var(--primary-foreground); }
+.studio-home { background:var(--background);color:var(--foreground);font-family:var(--font-inter),Arial,sans-serif; }
+.studio-shell { width:min(1280px,calc(100% - 64px));margin-inline:auto; }
+.studio-hero { padding-top:150px; background:#101214;color:#f4f5f6; }
+.studio-hero-grid { display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:36px;min-height:540px;padding-block:32px 64px; }
+.studio-kicker { font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px; }
+.studio-dot { width:7px;height:7px;border-radius:50%;background:#b8d1e7; }
+.studio-intro h1 { font-family:var(--font-outfit),Arial,sans-serif;font-size:clamp(64px,7.8vw,124px);line-height:.96;letter-spacing:-.065em;font-weight:500;margin:28px 0; }
+.studio-intro h1 span { color:#a9bdcf; }
+.studio-lead { max-width:470px;font-size:18px;line-height:1.75;color:#b7c0c9; }
+.studio-actions { display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px; }
+.studio-button { display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:15px 22px;background:#e2eaf1;color:#101214;border-radius:8px;font-size:14px;font-weight:600;transition:background .2s; }
+.studio-button:hover { background:#b8d1e7; }
+.studio-text-link { display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500; }
+.studio-text-link:hover { text-decoration:underline;text-underline-offset:5px; }
+.studio-art { position:relative;isolation:isolate;min-height:470px;overflow:hidden;border:1px solid #30363d;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,#38434e 0%,#1a2027 40%,#101316 78%); }
+.studio-orbit { position:absolute;left:50%;top:46%;width:65%;aspect-ratio:1;border-radius:50%;border:clamp(18px,3.4vw,48px) solid #8c9eae;box-shadow:inset 8px 8px 14px #e6edf4aa,inset -12px -12px 20px #17212d,8px 12px 25px #0009;background:transparent; }
+.studio-orbit-a { transform:translate(-50%,-50%) rotate(-38deg) scaleY(.63);border-top-color:#e2e8ee;border-right-color:#4b5d70; }
+.studio-orbit-b { transform:translate(-50%,-50%) rotate(42deg) scaleY(.62);border-top-color:#b9c8d6;border-left-color:#53677b; }
+.studio-orbit-c { transform:translate(-50%,-50%) rotate(90deg) scaleY(.58);border-top-color:#e2e8ee;border-bottom-color:#475768; }
+.studio-art-caption,.studio-hero-foot { display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.12em;color:#a7b2bd; }
+.studio-art-caption { position:absolute;bottom:20px;left:20px;right:20px; }
+.studio-hero-foot { border-top:1px solid #343a40;padding-block:22px; }
+.studio-services { padding-block:100px; }
+.studio-section-head { display:grid;grid-template-columns:1fr 1.5fr;gap:18px 36px;margin-bottom:36px; }
+.studio-section-head .studio-kicker { grid-column:1/-1;color:var(--muted-foreground); }
+.studio-home h2 { font-family:var(--font-outfit),Arial,sans-serif;font-weight:500;font-size:clamp(38px,5vw,70px);line-height:1.05;letter-spacing:-.045em; }
+.studio-section-head>p:last-child,.studio-process p:not(.studio-kicker) { color:var(--muted-foreground);font-size:17px;line-height:1.7;max-width:480px;align-self:end; }
+.studio-service-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px; }
+.studio-service { position:relative;display:block;min-height:270px;padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--card);transition:transform .2s,border-color .2s; }
+.studio-service:hover { transform:translateY(-4px);border-color:#8095a8; }
+.studio-card-top { display:flex;justify-content:space-between;align-items:center;color:var(--muted-foreground);font-size:12px;margin-bottom:40px; }
+.studio-service h3 { font-size:22px;font-weight:600;letter-spacing:-.035em; }
+.studio-service p { font-size:14px;line-height:1.65;color:var(--muted-foreground);margin:12px 0 28px; }
+.studio-card-arrow { position:absolute;right:24px;bottom:20px; }
+.studio-process { display:grid;grid-template-columns:1fr 2fr;gap:30px;border-top:1px solid var(--border);padding-block:70px; }
+.studio-process p:not(.studio-kicker) { margin-block:24px; }
+.studio-end { background:#202830;color:#f4f5f6;border-radius:18px;padding:clamp(32px,6vw,80px);margin-bottom:70px; }
+.studio-end h2 { margin:24px 0 32px; }
+body:has(.studio-home) header { background:#101214;color:#f4f5f6; }
+body:has(.studio-home) header a { color:#f4f5f6; }
+body:has(.studio-home) header .bg-primary { background:#e2eaf1;color:#101214; }
+body:has(.studio-home) header nav { background:transparent;border-color:#343a40; }
+@media(max-width:900px){.studio-hero-grid{grid-template-columns:1fr;min-height:0}.studio-art{min-height:380px}.studio-service-grid{grid-template-columns:repeat(2,1fr)}.studio-section-head{grid-template-columns:1fr}.studio-process{grid-template-columns:1fr}}
+@media(max-width:520px){.studio-shell{width:calc(100% - 36px)}.studio-hero{padding-top:110px}.studio-intro h1{font-size:60px}.studio-art{min-height:300px}.studio-service-grid{grid-template-columns:1fr}.studio-services{padding-block:64px}.studio-hero-foot,.studio-art-caption{font-size:8px}.studio-service{min-height:220px}}
