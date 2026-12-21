@@ -47,25 +47,7 @@ function getRawEmployees(): EmployeeAccount[] {
   try {
     ensureDataDir();
     if (!fs.existsSync(EMPLOYEES_FILE)) {
-      // Seed initial Master Admin account
-      const initialSeed: EmployeeAccount[] = [
-        {
-          id: "admin-harshit",
-          name: "Harshit Dwivedi",
-          email: "dharshit1909@gmail.com",
-          ...hashPassword("AdminPass2026!"),
-          department: "Executive Administration",
-          status: "Approved",
-          role: "Admin",
-          telegramId: "@harshit_dwivedi409",
-          telegramChatId: "1049254156",
-          phone: "+91 7404028626",
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        },
-      ];
-      fs.writeFileSync(EMPLOYEES_FILE, JSON.stringify(initialSeed, null, 2));
-      return initialSeed;
+      return [];
     }
     const fileContent = fs.readFileSync(EMPLOYEES_FILE, "utf-8");
     return JSON.parse(fileContent);
@@ -382,7 +364,7 @@ export async function requestTelegramOTP(
   const employee = employees[employeeIndex];
 
   // Generate 6-Digit Numeric OTP
-  const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+  const otpCode = crypto.randomInt(100000, 1000000).toString();
   const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 Minutes Expiry
 
   employees[employeeIndex].otpCode = otpCode;
