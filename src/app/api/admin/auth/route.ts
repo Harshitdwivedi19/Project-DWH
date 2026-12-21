@@ -33,7 +33,11 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) {\n      return NextResponse.json({ success: false, message: "Authentication is not configured." }, { status: 503 });\n    }\n\n    const body = await request.json();
+    if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32) {
+      return NextResponse.json({ success: false, message: "Authentication is not configured." }, { status: 503 });
+    }
+
+    const body = await request.json();
     const { email, password } = body;
 
     if (!password || typeof password !== "string") {
@@ -63,7 +67,10 @@ export async function POST(request: Request) {
       userName = empResult.employee!.name;
     } else {
       // Case 2: Master Admin Password Sign In
-      if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {\n        return NextResponse.json({ success: false, message: "Invalid master admin password credential." }, { status: 401 });\n      }\n      sessionToken = await createSessionToken(process.env.ADMIN_PASSWORD);
+      if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
+        return NextResponse.json({ success: false, message: "Invalid master admin password credential." }, { status: 401 });
+      }
+      sessionToken = await createSessionToken(process.env.ADMIN_PASSWORD);
       if (!sessionToken) {
         return NextResponse.json(
           { success: false, message: "Invalid master admin password credential." },
