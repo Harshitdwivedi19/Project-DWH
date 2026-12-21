@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { verifyAdminRequest } from "@/lib/admin-auth";
+import { verifyExecutiveRequest } from "@/lib/admin-auth";
 import {
   getEmployees,
   updateEmployeeStatus,
@@ -9,7 +9,7 @@ import {
 
 // GET: Retrieve sanitized employee roster for executive admin
 export async function GET(request: Request) {
-  const isAuth = await verifyAdminRequest(request);
+  const isAuth = await verifyExecutiveRequest(request);
   if (!isAuth) {
     return NextResponse.json({ success: false, message: "Unauthorized executive session." }, { status: 401 });
   }
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 
 // PATCH: Executive Admin action to Permit, Deny, Suspend, or modify employee role
 export async function PATCH(request: Request) {
-  const isAuth = await verifyAdminRequest(request);
+  const isAuth = await verifyExecutiveRequest(request);
   if (!isAuth) {
     return NextResponse.json({ success: false, message: "Unauthorized executive session." }, { status: 401 });
   }
@@ -55,7 +55,7 @@ export async function PATCH(request: Request) {
 
 // DELETE: Remove employee record
 export async function DELETE(request: Request) {
-  const isAuth = await verifyAdminRequest(request);
+  const isAuth = await verifyExecutiveRequest(request);
   if (!isAuth) {
     return NextResponse.json({ success: false, message: "Unauthorized executive session." }, { status: 401 });
   }
