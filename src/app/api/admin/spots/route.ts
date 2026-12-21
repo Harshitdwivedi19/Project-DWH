@@ -29,7 +29,11 @@ export async function PATCH(request: Request) {
       );
     }
 
-    if (typeof id !== "string" || !["Available", "Reserved", "Claimed"].includes(status) || (claimedBy !== undefined && claimedBy !== null && (typeof claimedBy !== "string" || claimedBy.length > 200))) {\n      return NextResponse.json({ success: false, message: "Invalid founding spot update." }, { status: 400 });\n    }\n\n    const updated = updateFoundingSpot(id, status, claimedBy);
+    if (typeof id !== "string" || !["Available", "Reserved", "Claimed"].includes(status) || (claimedBy !== undefined && claimedBy !== null && (typeof claimedBy !== "string" || claimedBy.length > 200))) {
+      return NextResponse.json({ success: false, message: "Invalid founding spot update." }, { status: 400 });
+    }
+
+    const updated = updateFoundingSpot(id, status, claimedBy);
 
     if (!updated) {
       return NextResponse.json(
