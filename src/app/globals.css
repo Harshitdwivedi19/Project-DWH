@@ -332,3 +332,45 @@ body:has(.studio-home) header .bg-primary { background:#e2eaf1;color:#101214; }
 body:has(.studio-home) header nav { background:transparent;border-color:#343a40; }
 @media(max-width:900px){.studio-hero-grid{grid-template-columns:1fr;min-height:0}.studio-art{min-height:380px}.studio-service-grid{grid-template-columns:repeat(2,1fr)}.studio-section-head{grid-template-columns:1fr}.studio-process{grid-template-columns:1fr}}
 @media(max-width:520px){.studio-shell{width:calc(100% - 36px)}.studio-hero{padding-top:110px}.studio-intro h1{font-size:60px}.studio-art{min-height:300px}.studio-service-grid{grid-template-columns:1fr}.studio-services{padding-block:64px}.studio-hero-foot,.studio-art-caption{font-size:8px}.studio-service{min-height:220px}}
+
+
+/* Mobile readability and density refinement */
+body:has(.studio-home) header { background:#101214; color:#f4f5f6; border-bottom:1px solid #30363d; }
+body:has(.studio-home) header > div { background:#101214 !important; color:#f4f5f6 !important; border:0 !important; border-radius:0 !important; margin-top:0 !important; box-shadow:none !important; backdrop-filter:none !important; }
+body:has(.studio-home) header a:not(.bg-primary),
+body:has(.studio-home) header a:not(.bg-primary) span,
+body:has(.studio-home) header button,
+body:has(.studio-home) header button svg { color:#f4f5f6 !important; }
+body:has(.studio-home) header a[href="/"] span:first-child { font-family:var(--font-outfit),Arial,sans-serif; font-weight:600; letter-spacing:-.04em; }
+body:has(.studio-home) header a[href="/"] span:last-child { color:#b7c0c9 !important; letter-spacing:.18em; font-size:9px; }
+body:has(.studio-home) header a.bg-primary span { color:#101214 !important; }
+.studio-service { min-height:220px; }
+.studio-card-top { margin-bottom:24px; }
+@media(max-width:900px) {
+ .studio-hero { padding-top:92px; }
+ .studio-hero-grid { gap:24px; padding-block:24px 32px; }
+ .studio-services { padding-block:48px; }
+ .studio-process { padding-block:40px; gap:16px; }
+ .studio-section-head { gap:12px; margin-bottom:24px; }
+}
+@media(max-width:520px) {
+ body:has(.studio-home) header > div { padding:12px 18px !important; }
+ .studio-hero { padding-top:80px; }
+ .studio-intro h1 { font-size:clamp(42px,12vw,58px); line-height:1.02; margin:20px 0; }
+ .studio-kicker { font-size:10px; letter-spacing:.11em; }
+ .studio-lead { font-size:15px; line-height:1.6; }
+ .studio-actions { margin-top:22px; gap:16px; }
+ .studio-button { padding:12px 16px; gap:16px; }
+ .studio-art { min-height:235px; border-radius:12px; }
+ .studio-orbit { width:54%; }
+ .studio-hero-foot { padding-block:14px; }
+ .studio-service { min-height:0; padding:18px 18px 36px; border-radius:10px; }
+ .studio-card-top { margin-bottom:16px; }
+ .studio-service h3 { font-size:20px; }
+ .studio-service p { margin:8px 0 12px; font-size:14px; line-height:1.55; }
+ .studio-card-arrow { bottom:12px; right:16px; width:17px; }
+ .studio-home h2 { font-size:36px; }
+ .studio-section-head>p:last-child,.studio-process p:not(.studio-kicker) { font-size:15px; line-height:1.6; }
+ .studio-process p:not(.studio-kicker) { margin-block:14px; }
+ .studio-end { margin-bottom:36px; padding:28px 22px; }
+}
