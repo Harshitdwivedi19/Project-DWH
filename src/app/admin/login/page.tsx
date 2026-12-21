@@ -636,16 +636,7 @@ export default function AdminLoginPage() {
                   </div>
 
                   {/* Dispatched OTP Verification Banner */}
-                  {dispatchedOtp && (
-                    <div className="p-3.5 rounded-2xl bg-cyan-950/60 border border-cyan-500/40 text-xs text-cyan-200 font-mono">
-                      <div className="text-[10px] text-cyan-400 uppercase tracking-wider font-sans mb-1">
-                        Telegram Dispatched Code (Demonstration):
-                      </div>
-                      <div className="text-lg font-extrabold text-white tracking-widest">
-                        {dispatchedOtp}
-                      </div>
-                    </div>
-                  )}
+
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-300 flex items-center gap-2">
