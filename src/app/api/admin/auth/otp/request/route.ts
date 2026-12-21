@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const result = await requestTelegramOTP(identifier.trim());
 
     if (!result.success) {
-      return NextResponse.json({ success: false, message: result.message }, { status: 404 });
+      return NextResponse.json({ success: false, message: result.message }, { status: 400 });
     }
 
     return NextResponse.json({
