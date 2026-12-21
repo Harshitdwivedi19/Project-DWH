@@ -33,7 +33,13 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, message: "Employee ID is required." }, { status: 400 });
     }
 
-    if ((status !== undefined && !["Pending", "Approved", "Rejected", "Suspended"].includes(status)) ||\n        (role !== undefined && !["Employee", "Admin"].includes(role)) ||\n        (status === undefined && role === undefined)) {\n      return NextResponse.json({ success: false, message: "Invalid employee update." }, { status: 400 });\n    }\n\n    const updated = updateEmployeeStatus(id, {
+    if ((status !== undefined && !["Pending", "Approved", "Rejected", "Suspended"].includes(status)) ||
+        (role !== undefined && !["Employee", "Admin"].includes(role)) ||
+        (status === undefined && role === undefined)) {
+      return NextResponse.json({ success: false, message: "Invalid employee update." }, { status: 400 });
+    }
+
+    const updated = updateEmployeeStatus(id, {
       status: status as EmployeeAccount["status"],
       role: role as EmployeeAccount["role"],
     });
