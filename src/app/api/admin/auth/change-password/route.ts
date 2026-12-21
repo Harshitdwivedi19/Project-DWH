@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { verifyAdminRequest } from "@/lib/admin-auth";
+import { verifyExecutiveRequest } from "@/lib/admin-auth";
 import {
   changeEmployeePassword,
   resetEmployeePasswordByAdmin,
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
     // Admin reset employee password directly (Requires active admin session)
     if (targetEmployeeId && typeof targetEmployeeId === "string") {
-      const isAuth = await verifyAdminRequest(request);
+      const isAuth = await verifyExecutiveRequest(request);
       if (!isAuth) {
         return NextResponse.json(
           { success: false, message: "Unauthorized executive session." },
