@@ -266,3 +266,19 @@
 .scrollbar-hide {
   scrollbar-width: none;
 }
+
+/* DWH editorial design system */
+:root { --background: #f8f6f2; --foreground: #29241e; --card: #fcfaf6; --muted: #efebe3; --muted-foreground: #62594e; --border: #ded7cb; --radius: .65rem; }
+.dark { --background: #171512; --foreground: #f3eee5; --card: #201d19; --muted: #28241f; --muted-foreground: #bdb2a3; --border: #40392f; }
+html { font-family: var(--font-inter), Arial, sans-serif; }
+.dwh-editorial-hero h1, .dwh-editorial-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.dwh-hero-art { background: #e9e3d7; color: #665439; border: 1px solid #d5cbb9; }
+.dark .dwh-hero-art { background: #26221c; color: #c4ad85; border-color: #494033; }
+.dwh-primary-link { display: inline-flex; align-items: center; gap: 1rem; background: var(--primary); color: var(--primary-foreground); padding: 1rem 1.5rem; border-radius: .35rem; font-size: .875rem; font-weight: 500; transition: opacity .2s ease; }
+.dwh-primary-link:hover { opacity: .85; }
+.glow-char:hover, .dark .glow-char:hover, .silver-hover-force .glow-char:hover { transform: none; filter: none; text-shadow: none !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+.silver-glow { background: none; color: inherit; -webkit-text-fill-color: currentColor; text-shadow: none; }
+.bg-primary:hover, .dark .bg-primary, .dark .bg-primary:hover { box-shadow: none; }
+.dark .text-primary, .dark .text-primary:hover { text-shadow: none; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
