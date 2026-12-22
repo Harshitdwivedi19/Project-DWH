@@ -1,2 +1,3 @@
 # DWH Tech Solutions
-Static responsive website. Open index.html or serve this directory with a static web server. Deploy the directory to Cloudflare Pages using direct upload; no build command is required. Contact form uses mailto, not a server-side email service. To enable direct delivery, replace the submit handler with a secure server endpoint and configure an email provider. No external dependencies. Portfolio visuals are illustrative, not screenshots. No live deployment or browser testing performed.
+
+Static responsive website. Preview locally with `python -m http.server 3000` from this directory. Deploy to Vercel using the Other framework preset and this directory as the project root. No build or install command is required. Contact form uses mailto; direct delivery requires a secure endpoint and email provider. Portfolio visuals are illustrative.
