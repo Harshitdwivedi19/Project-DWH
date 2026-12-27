@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';
+export const metadata:Metadata={title:'Work'};
+export default function Work(){return <section className="section light inner"><small>SELECTED PROJECT / 01</small><h1>Work.<br/><em>In progress.</em></h1><h2>DWH portfolio</h2><p>My independent developer portfolio explores editorial typography, photograph-derived binary artwork and local neural-network inference.</p><h3>Technical approach</h3><p>Next.js App Router, React, TypeScript, CSS, SVG and a supplied 10–16–8 neural policy for Obsidian. The design separates capability illustrations from verified projects.</p><a className="button" href="https://github.com/Harshitdwivedi19/Project-DWH">View repository ↗</a></section>}
