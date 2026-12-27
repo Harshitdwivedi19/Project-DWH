@@ -5,3 +5,4 @@ node_modules/
 research/original-photos/
 research/previews/
 .webp
+*.tsbuildinfo

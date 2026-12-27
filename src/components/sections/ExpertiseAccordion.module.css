@@ -1,0 +1,121 @@
+.list {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.item {
+  border-top: 1px solid var(--border-dark);
+}
+
+.trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-light-primary);
+  transition: color var(--dur-hover) var(--ease-editorial);
+}
+
+.trigger:hover .title {
+  color: var(--accent-lime);
+}
+
+.index {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-lime);
+}
+
+.title {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(1.625rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  transition: color var(--dur-hover) var(--ease-editorial);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-dark);
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  transition:
+    transform var(--dur-accordion) var(--ease-editorial),
+    background-color var(--dur-hover) var(--ease-editorial),
+    color var(--dur-hover) var(--ease-editorial);
+}
+
+.iconOpen {
+  transform: rotate(45deg);
+  background-color: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--text-dark-primary);
+}
+
+.panelWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-accordion) var(--ease-editorial);
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.panelContent {
+  padding: 0 0 var(--space-4) 88px;
+  max-width: 68ch;
+  color: var(--text-dark-section-secondary);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.panelContent p {
+  margin: 0 0 var(--space-2);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border: 1px solid var(--border-dark);
+  border-radius: 3px;
+  color: var(--text-dark-section-body);
+}
+
+@media (max-width: 768px) {
+  .trigger {
+    grid-template-columns: 40px 1fr auto;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  .panelContent {
+    padding-left: 0;
+  }
+}

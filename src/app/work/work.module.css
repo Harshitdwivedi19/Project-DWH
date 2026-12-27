@@ -1,0 +1,222 @@
+.hero {
+  padding-block: var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.lead {
+  margin: var(--space-3) 0 0;
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  color: var(--text-dark-section-secondary);
+}
+
+.showcase {
+  padding-block: var(--space-12);
+}
+
+.expGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.expCard {
+  border-top: 2px solid var(--text-dark-primary);
+  padding-top: var(--space-3);
+}
+
+.expCard h3 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 10px 0 4px;
+}
+
+.expOrg {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-light-section-secondary);
+  margin-bottom: 12px;
+}
+
+.expCard p {
+  margin: 0;
+  color: var(--text-light-section-secondary);
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+.projectHeader {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.projectTitleCol {
+  grid-column: 1 / 8;
+}
+
+.projectMetaCol {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+
+.metaLabel {
+  font-weight: 600;
+  color: var(--text-light-section-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+}
+
+.detailColLeft {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detailColRight {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.block h3 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.block p {
+  margin: 0;
+  color: var(--text-light-section-secondary);
+  line-height: 1.65;
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+}
+
+.stackItem {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  background-color: #f7f8fa;
+}
+
+.illustrationBox {
+  background-color: var(--bg-dark);
+  color: var(--text-light-primary);
+  padding: var(--space-4);
+  border: 1px solid var(--text-dark-primary);
+}
+
+.illustrationBox h3 {
+  color: var(--accent-lime);
+}
+
+.illustrationBox p {
+  color: var(--text-dark-section-secondary);
+}
+
+.noteSection {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border-dark);
+}
+
+.moreProjects {
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--border-light);
+}
+
+.projectList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.projectCard {
+  border: 1px solid var(--border-light);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: #fafafa;
+}
+
+.projectCard h3 {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 8px 0 10px;
+}
+
+.projectCard p {
+  margin: 0;
+  color: var(--text-light-section-secondary);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+.projectLink {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--text-dark-primary);
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+@media (max-width: 900px) {
+  .projectTitleCol,
+  .projectMetaCol,
+  .detailColLeft,
+  .detailColRight {
+    grid-column: 1 / -1;
+  }
+
+  .expGrid,
+  .projectList {
+    grid-template-columns: 1fr;
+  }
+}

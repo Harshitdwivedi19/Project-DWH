@@ -1,2 +1,148 @@
-import CopyEmail from "./copy-email";
-export default function Home(){return (<main id="world"><section className="hero" id="home"><div><small>HARSHIT DWIVEDI / INDEPENDENT DEVELOPER / INDIA</small><h1 className="solid">Human.<br/>Digital.<br/><em>Independent.</em></h1><p>Building digital experiences with curiosity, creativity and code.</p><a className="btn solid" href="/work">Explore my work ↗</a><div className="rule solid"></div></div><div className="portraits"><img alt="Binary side portrait of Harshit" src="/portraits/binary-side.png"/><img alt="Binary front portrait of Harshit" src="/portraits/binary-front.png"/></div></section><div className="marquee solid">DESIGN ✳ CODE ✳ AUTOMATION ✳ INDEPENDENT BY DESIGN</div><section className="white" id="work"><h2 className="solid">Ideas into experiences.</h2><p>Digital experiences and connected systems — capabilities I am developing and exploring.</p><div className="tiles"><article className="solid"><svg fill="none" height="110" stroke="currentColor" viewBox="0 0 240 90" width="100%"><rect height="70" rx="5" width="210" x="15" y="10"></rect><path d="M15 25H225M85 25V80M100 40H205M100 55H180"></path></svg><h3>Digital experiences</h3></article><article className="solid"><svg height="110" stroke="currentColor" viewBox="0 0 240 90" width="100%"><path d="M120 45L40 15M120 45L200 15M120 45L40 75M120 45L200 75" fill="none"></path><circle cx="120" cy="45" fill="#c8f36b" r="13"></circle><circle cx="40" cy="15" r="7"></circle><circle cx="200" cy="15" r="7"></circle><circle cx="40" cy="75" r="7"></circle><circle cx="200" cy="75" r="7"></circle></svg><h3>Connected systems</h3></article></div></section><section><h2 className="solid">Good ideas.<br/><em>Better execution.</em></h2><details className="solid"><summary>Digital experiences</summary><p>Responsive websites and thoughtful interfaces.</p></details><details className="solid"><summary>Software engineering</summary><p>Maintainable applications and connected systems.</p></details><details className="solid"><summary>Intelligent automation</summary><p>Practical integrations and workflow automation.</p></details><details className="solid"><summary>Cloud infrastructure</summary><p>Deployment and application architecture.</p></details></section><section className="white" id="about"><h2 className="solid">Not an agency.<br/>Just me. And my ideas.</h2><p>I’m Harshit Dwivedi, an independent developer. DWH Tech Solutions is my personal development identity, not an incorporated company.</p><h3>Professional profile</h3><p>Interests: web development, software engineering, automation and cloud infrastructure.</p><a className="btn solid" href="/about">Explore my professional profile ↗</a></section><section id="legal"><h2 className="solid">Legal &amp; Compliance.</h2><p>Clear by design. See the legal page for privacy and website information.</p><a href="/legal">Read legal information ↗</a></section><section className="contact" id="contact"><h2 className="solid">Have an idea?<br/>Let’s talk.</h2><a className="btn solid" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dharshit1909@gmail.com">Email me ↗</a><p><a href="mailto:dharshit1909@gmail.com">dharshit1909@gmail.com</a></p><CopyEmail /></section><footer>© DWH · Independent by design</footer></main>);}
+import Link from 'next/link';
+import BinaryPortraits from '../components/illustrations/BinaryPortraits';
+import Morph3DGlyphs from '../components/illustrations/Morph3DGlyphs';
+import CapabilityArtwork from '../components/illustrations/CapabilityArtwork';
+import Marquee from '../components/sections/Marquee';
+import ExpertiseAccordion from '../components/sections/ExpertiseAccordion';
+import ContactSection from '../components/sections/ContactSection';
+import styles from './page.module.css';
+
+export default function HomePage() {
+  return (
+    <main className="page-transition">
+      {/* 1. Asymmetric Hero */}
+      <section className={`surface-dark ${styles.hero}`} id="home" data-obsidian-surface="section">
+        <div className="container">
+          <div className={styles.heroGrid}>
+            <div className={styles.heroText}>
+              <div className={`editorial-label ${styles.identityLabel}`}>
+                <span>HARSHIT DWIVEDI</span>
+                <span>INDEPENDENT DEVELOPER</span>
+                <span>INDIA</span>
+              </div>
+
+              <h1 className="h1-hero">
+                Thoughtful
+                <br />
+                software,{' '}
+                <span className="font-serif-italic" style={{ color: 'var(--accent-lime)' }}>
+                  by design.
+                </span>
+              </h1>
+
+              <p className={styles.heroSub}>
+                Building digital experiences with curiosity, creativity and code.
+              </p>
+
+              <Link href="/work" className="btn-primary">
+                Explore my work ↗
+              </Link>
+
+              <div className={styles.heroRule} data-obsidian-surface="divider" />
+            </div>
+
+            <div className={styles.heroArt}>
+              <BinaryPortraits mode="layered" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Angled Editorial Marquee */}
+      <Marquee />
+
+      {/* 3. Selected Work & Capabilities */}
+      <section
+        className={`surface-light ${styles.sectionLight}`}
+        id="capabilities"
+        data-obsidian-surface="section"
+      >
+        <div className="container">
+          <div className={styles.sectionHeader} data-reveal="visible">
+            <div className={styles.sectionHeaderMain}>
+              <span className="editorial-label">02 / Selected Capabilities</span>
+              <h2 className="h2-section" style={{ marginTop: '16px' }}>
+                Ideas into <span className="font-serif-italic">experiences.</span>
+              </h2>
+            </div>
+            <p className={styles.sectionHeaderAside}>
+              Interactive studies showing how I approach interface layout and
+              system structure. Completed repository work lives on the{' '}
+              <Link href="/work" style={{ fontWeight: 600 }}>Work page</Link>.
+            </p>
+          </div>
+
+          <CapabilityArtwork />
+        </div>
+      </section>
+
+      {/* 4. Expertise Accordion */}
+      <section
+        className={`surface-dark ${styles.sectionDark}`}
+        id="expertise"
+        data-obsidian-surface="section"
+      >
+        <div className="container">
+          <div className={styles.sectionHeader} data-reveal="visible">
+            <div className={styles.sectionHeaderMain}>
+              <span className="editorial-label" style={{ color: 'var(--accent-lime)' }}>
+                03 / Disciplines
+              </span>
+              <h2 className="h2-section" style={{ marginTop: '16px' }}>
+                Good ideas.
+                <br />
+                <span className="font-serif-italic">Better execution.</span>
+              </h2>
+            </div>
+            <p className={`${styles.sectionHeaderAside} ${styles.sectionHeaderAsideDark}`}>
+              Four areas I focus on: frontend structure, application logic,
+              practical automation, and keeping deployments simple to run.
+            </p>
+          </div>
+
+          <ExpertiseAccordion />
+        </div>
+      </section>
+
+      {/* 5. About Section */}
+      <section
+        className={`surface-light ${styles.sectionLight}`}
+        id="about"
+        data-obsidian-surface="section"
+      >
+        <div className="container">
+          <div className={styles.aboutGrid} data-reveal="visible">
+            <div className={styles.aboutContent}>
+              <span className="editorial-label">04 / Independent Practice</span>
+              <h2 className="h2-section">
+                Not an agency.
+                <br />
+                Just me.{' '}
+                <span className="font-serif-italic">And my ideas.</span>
+              </h2>
+              <p className={styles.aboutLead}>
+                I&apos;m Harshit Dwivedi, an independent developer in India.
+                DWH is my personal name for the software, interfaces, and
+                automation tools I build.
+              </p>
+              <p className={styles.aboutBody}>
+                You work directly with the person writing the code, without
+                account layers or agency overhead.
+              </p>
+              <Link href="/about" className="btn-dark">
+                Explore my professional profile ↗
+              </Link>
+            </div>
+
+            <div className={styles.aboutPortraitFrame} data-obsidian-surface="card">
+              <Morph3DGlyphs />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Electric Lime Contact Section */}
+      <ContactSection />
+    </main>
+  );
+}

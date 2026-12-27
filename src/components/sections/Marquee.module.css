@@ -1,0 +1,68 @@
+.band {
+  position: relative;
+  z-index: 5;
+  background-color: var(--accent-lime);
+  color: var(--text-dark-primary);
+  overflow: hidden;
+  padding-block: 18px;
+  border-top: 1px solid var(--text-dark-primary);
+  border-bottom: 1px solid var(--text-dark-primary);
+  transform: rotate(-1.2deg) scale(1.02);
+  margin-block: -12px;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-4);
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.asterisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-dark-primary);
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+  .band {
+    transform: none;
+    margin-block: 0;
+  }
+}
