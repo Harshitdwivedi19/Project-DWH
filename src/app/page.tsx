@@ -1,19 +1,7 @@
-import Hero from "@/components/sections/Hero";
-import WhatWeBuild from "@/components/sections/what-we-build";
-import Services from "@/components/sections/service";
-import WhyChoose from "@/components/sections/why-choose";
-import Process from "@/components/sections/process";
-import CTA from "@/components/sections/CTA";
-
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <WhatWeBuild />
-      <Services />
-      <Process />
-      <WhyChoose />
-      <CTA />
-    </>
-  );
-}
+"use client";
+import { useState } from "react";
+import styles from "./studio.module.css";
+const email="dharshit1909@gmail.com";
+const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(email)+"&su="+encodeURIComponent("DWH Tech Solutions - Project Enquiry");
+const services=[["Web development","Responsive websites, customer portals and custom web applications."],["Mobile applications","Cross-platform experiences designed around everyday users."],["AI & automation","Intelligent assistants and integrations that simplify repetitive work."],["Cloud & deployment","Reliable infrastructure and maintainable application architecture."],["UI/UX design","Clear interfaces and intuitive digital experiences."],["IT consulting","Technology decisions grounded in your business requirements."]];
+export default function Home(){const [status,setStatus]=useState("");return <div className={styles.site}><header className={styles.wrap}><nav className={styles.nav}><a className={styles.brand} href="/">DWH<span>.</span><small>TECH SOLUTIONS</small></a><div className={styles.links}><a href="#services">Services</a><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact ↗</a></div></nav></header><main><div className={styles.wrap}><section className={styles.hero}><div><div className={styles.kicker}>Digital engineering studio</div><h1>Technology.<br/>With <em>purpose.</em></h1><p>We design and build digital products that make businesses work better. From thoughtful websites to custom software and intelligent automation.</p><a className={styles.button} href="#contact">Start a conversation ↗</a></div><div className={styles.art}><svg viewBox="0 0 400 400" role="img" aria-label="Geometric brand artwork"><g fill="none" stroke="#a9b9a1"><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="75"/><path d="M55 200h290M200 55v290M97 97l206 206M97 303L303 97"/><rect x="97" y="97" width="206" height="206" transform="rotate(45 200 200)"/></g><circle cx="200" cy="200" r="40" fill="#e2d9b9"/></svg><small>DESIGN / ENGINEERING / INTELLIGENCE</small></div></section><div className={styles.strip}>DESIGN WITH INTENT <span>BUILD FOR PERFORMANCE</span> SIMPLIFY COMPLEXITY</div><section id="services" className={styles.section}><div className={styles.intro}><div><div className={styles.kicker}>Our expertise</div><h2>Built around your business.</h2></div><p>Practical technology, considered design and software tailored to the way you work.</p></div><div className={styles.services}>{services.map(([title,description],i)=><article key={title}><small>0{i+1} /</small><h3>{title}</h3><p>{description}</p></article>)}</div></section><section id="about" className={styles.section}><div className={styles.intro}><div><div className={styles.kicker}>About DWH</div><h2>Less complexity. More clarity.</h2></div><p>DWH Tech Solutions brings design and engineering together to create useful, maintainable digital products, with clear communication throughout the project.</p></div></section></div><section id="process" className={styles.dark}><div className={styles.wrap}><div className={styles.kicker}>How we work</div><h2>From idea to execution.</h2><div className={styles.process}>{[["Discover","Understand your goals."],["Design","Define the experience."],["Develop","Build and refine."],["Deliver","Test and deploy."]].map(([title,desc],i)=><article key={title}><small>0{i+1}</small><h3>{title}</h3><p>{desc}</p></article>)}</div></div></section><section id="contact" className={styles.wrap+" "+styles.section}><div className={styles.intro}><div><div className={styles.kicker}>Get in touch</div><h2>Have something in mind?</h2></div><div><p>Tell us what you are building and where you want to go next.</p><a className={styles.email} href={"mailto:"+email}>{email}</a><a className={styles.button} href={gmail} target="_blank" rel="noopener noreferrer">Email us ↗</a> <button className={styles.secondary} onClick={async()=>{try{await navigator.clipboard.writeText(email);setStatus("Email copied.")}catch{setStatus("Copy manually: "+email)}}}>Copy email</button><p role="status">{status}</p></div></div></section></main><footer className={styles.wrap+" "+styles.footer}>© DWH Tech Solutions <a href="#contact">Contact</a></footer></div>}
