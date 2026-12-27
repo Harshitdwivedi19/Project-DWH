@@ -29,6 +29,10 @@ export interface BehaviourController {
   blinkAmount: number;
   desiredVx: number;
   saveCounter: number;
+  pointContactCooldown: number;
+  pointingAtContact: boolean;
+  carryingCursor: boolean;
+  carryTimer: number;
 }
 
 export function createBehaviourController(): BehaviourController {
@@ -40,7 +44,41 @@ export function createBehaviourController(): BehaviourController {
     blinkAmount: 0,
     desiredVx: 0,
     saveCounter: 0,
+    pointContactCooldown: 12,
+    pointingAtContact: false,
+    carryingCursor: false,
+    carryTimer: 0,
   };
+}
+
+export function triggerGuideToContact(
+  ctrl: BehaviourController,
+  body: CatPhysicsBody
+): void {
+  if (typeof document === 'undefined') return;
+  const contactEl =
+    document.querySelector<HTMLElement>('#contact .btn-dark') ||
+    document.querySelector<HTMLElement>('header a[href="/#contact"]');
+  if (!contactEl) return;
+
+  ctrl.pointingAtContact = true;
+  ctrl.carryingCursor = true;
+  ctrl.carryTimer = 3.2;
+  ctrl.decisionTimer = 6.5;
+  ctrl.pointContactCooldown = 14;
+  document.body.style.cursor = 'none';
+
+  // Smoothly scroll the Contact section into view while Obsidian carries the cursor there
+  contactEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const rect = contactEl.getBoundingClientRect();
+  const scrollY = window.scrollY || window.pageYOffset || 0;
+  const targetX = Math.max(40, rect.left - 34);
+  const targetY = rect.top + scrollY;
+
+  if (Math.abs(targetY - body.y) > 80 && body.grounded) {
+    launchJump(body, targetX, targetY, null);
+  }
 }
 
 export function stepBehaviour(
@@ -57,6 +95,15 @@ export function stepBehaviour(
   const isResting = body.posture === 'sleep' || body.posture === 'loaf' || body.posture === 'sit';
   const isPlaying = ctrl.currentAction === 1 || ctrl.currentAction === 2;
   tickMemory(memory, dt, isResting, isPlaying);
+  ctrl.pointContactCooldown = Math.max(0, ctrl.pointContactCooldown - dt);
+
+  if (ctrl.carryingCursor) {
+    ctrl.carryTimer -= dt;
+    if (ctrl.carryTimer <= 0) {
+      ctrl.carryingCursor = false;
+      if (typeof document !== 'undefined') document.body.style.cursor = '';
+    }
+  }
 
   // Natural blinking
   ctrl.blinkTimer -= dt;
@@ -152,6 +199,18 @@ export function stepBehaviour(
 
     ctrl.currentAction = nextAction;
     ctrl.decisionTimer = 1.6 + Math.random() * 1.8;
+    ctrl.pointingAtContact = false;
+
+    // After sufficient positive interaction, occasionally guide & point toward the Contact button
+    if (
+      memory.trust >= 0.62 &&
+      ctrl.pointContactCooldown <= 0 &&
+      (nextAction === 0 || nextAction === 4)
+    ) {
+      ctrl.pointingAtContact = true;
+      ctrl.pointContactCooldown = 22;
+      ctrl.decisionTimer = 3.2;
+    }
 
     // Natural wake-up stretch before resuming movement
     if (body.posture === 'sleep' && nextAction !== 5) {
@@ -241,6 +300,30 @@ export function stepBehaviour(
   }
 
   if (!body.grounded) return;
+
+  if (ctrl.pointingAtContact && typeof document !== 'undefined') {
+    const contactEl =
+      document.querySelector<HTMLElement>('#contact .btn-dark') ||
+      document.querySelector<HTMLElement>('header a[href="/#contact"]');
+    if (contactEl) {
+      const rect = contactEl.getBoundingClientRect();
+      const targetX = Math.max(36, rect.left - 28);
+      const dx = targetX - body.x;
+      if (Math.abs(dx) > 28) {
+        ctrl.desiredVx = Math.sign(dx) * 92;
+        body.posture = 'run';
+      } else {
+        ctrl.desiredVx = 0;
+        body.facing = 1;
+        body.posture = 'sit';
+        if (ctrl.carryingCursor) {
+          ctrl.carryingCursor = false;
+          document.body.style.cursor = '';
+        }
+      }
+      return;
+    }
+  }
 
   switch (ctrl.currentAction) {
     case 0: {

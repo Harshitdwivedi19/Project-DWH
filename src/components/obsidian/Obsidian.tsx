@@ -8,7 +8,11 @@ import {
   saveObsidianVisibility,
 } from './accessibility';
 import { computeCatPose } from './anatomy';
-import { createBehaviourController, stepBehaviour } from './behaviour';
+import {
+  createBehaviourController,
+  stepBehaviour,
+  triggerGuideToContact,
+} from './behaviour';
 import { createCursorState, tickCursorState, updateCursorOnMove } from './cursor';
 import { discoverEnvironment, type EnvironmentSnapshot } from './environment';
 import { clearLearningState, loadLearningState } from './learning';
@@ -141,13 +145,14 @@ export default function Obsidian() {
           ctrl.stridePhase,
           ctrl.blinkAmount
         );
-        renderObsidianScene(ctx, body, pose, toys, scrollY);
+        renderObsidianScene(ctx, body, pose, toys, scrollY, ctrl.carryingCursor);
       }
 
       rafId = requestAnimationFrame(frame);
     };
 
     let prevScrollY = window.scrollY || window.pageYOffset || 0;
+    let lastCatClickTime = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       updateCursorOnMove(cursor, e.clientX, e.clientY);
@@ -172,7 +177,16 @@ export default function Obsidian() {
       const docY = e.clientY + scrollY;
       const dist = Math.hypot(e.clientX - body.x, docY - (body.y - 18));
       if (dist < 48 * profile.scale) {
-        // Gentle boop / playful hop under gravity
+        const now = performance.now();
+        if (now - lastCatClickTime < 2000) {
+          // Two clicks on Obsidian within 2 seconds -> guide visitor toward the Contact button
+          lastCatClickTime = 0;
+          memory.trust = Math.min(1, memory.trust + 0.12);
+          triggerGuideToContact(ctrl, body);
+          return;
+        }
+        lastCatClickTime = now;
+        // Single click -> gentle boop / playful hop under gravity
         const hopDir = body.x >= e.clientX ? 1 : -1;
         applyExternalImpulse(body, hopDir * 65, -260);
         memory.trust = Math.min(1, memory.trust + 0.08);
@@ -211,6 +225,7 @@ export default function Obsidian() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      document.body.style.cursor = '';
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('scroll', onScroll);

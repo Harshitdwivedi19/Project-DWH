@@ -13,7 +13,8 @@ export function renderObsidianScene(
   body: CatPhysicsBody,
   pose: CatPose,
   toys: ToyEntity[],
-  scrollY: number
+  scrollY: number,
+  carryingCursor: boolean = false
 ): void {
   const s = pose.scale;
   const f = pose.facing;
@@ -411,6 +412,28 @@ export function renderObsidianScene(
   ctx.moveTo(eyeShiftX + 6 * s, 6.4 * s);
   ctx.lineTo(eyeShiftX + 17 * s, 7.2 * s);
   ctx.stroke();
+
+  // Carried mouse cursor held in Obsidian's mouth
+  if (carryingCursor) {
+    ctx.save();
+    ctx.translate(eyeShiftX + f * 3.5 * s, 7.2 * s);
+    ctx.rotate(f * 0.35);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#111318';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 14);
+    ctx.lineTo(4, 10.5);
+    ctx.lineTo(7, 15.5);
+    ctx.lineTo(9, 14.5);
+    ctx.lineTo(6, 9.5);
+    ctx.lineTo(10.5, 9.5);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
 
   ctx.restore();
 
