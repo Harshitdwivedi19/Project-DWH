@@ -64,13 +64,15 @@ export default function LegalPage() {
                 <h2>3. Cookies &amp; Local Storage</h2>
                 <p>
                   This website sets no tracking cookies. Your browser&apos;s{' '}
-                  <code>localStorage</code> is used solely for:
+                  <code>localStorage</code> is used solely on your device for:
                 </p>
                 <p>
-                  (a) remembering whether you chose to show or hide Obsidian, and
-                  (b) storing Obsidian&apos;s bounded local behavioural weights and
-                  surface familiarity on your own device. You can clear or reset
-                  this state at any time below.
+                  (a) remembering whether Obsidian is shown or hidden (
+                  <code>dwh-obsidian-visible</code>), and (b) storing
+                  Obsidian&apos;s bounded behavioural weights and surface
+                  familiarity (<code>dwh-obsidian-learning-v1</code>,{' '}
+                  <code>dwh-obsidian-memory-v1</code>). You can clear this state
+                  at any time below.
                 </p>
                 <ObsidianResetControl />
               </article>
@@ -80,8 +82,9 @@ export default function LegalPage() {
                 <p>
                   Obsidian&apos;s action selection runs locally in your browser using
                   a compact 10-16-8 neural policy (<code>obsidian-policy-v21.json</code>)
-                  and deterministic physics. No external AI APIs are called during
-                  browsing.
+                  paired with deterministic physics and cursor-interaction rules.
+                  No external AI APIs are called during browsing, and no cursor
+                  or interaction data leaves your device.
                 </p>
               </article>
 
@@ -89,12 +92,13 @@ export default function LegalPage() {
                 <h2>5. Licensing &amp; Intellectual Property</h2>
                 <p>
                   <strong>Personal Photographs &amp; Portrait Artwork (All Rights Reserved):</strong>{' '}
-                  All personal photographs of Harshit Dwivedi and all derived
-                  binary portrait artwork displayed on this website are the
-                  exclusive property of Harshit Dwivedi. No license is granted to
-                  copy, redistribute, modify, republish, train models on, or use
-                  these portraits to represent any other person, product, or
-                  organization without explicit written permission.
+                  All personal photographs of Harshit Dwivedi, derived binary
+                  portrait artwork, and 3D morphing bitmaps displayed on this
+                  website are the exclusive property of Harshit Dwivedi. No
+                  license is granted to copy, redistribute, modify, republish,
+                  train models on, or use these portraits to represent any other
+                  person, product, or organization without explicit written
+                  permission.
                 </p>
                 <p>
                   <strong>Editorial Content &amp; Character Design (All Rights Reserved):</strong>{' '}
@@ -110,13 +114,26 @@ export default function LegalPage() {
               </article>
 
               <article className={styles.block}>
-                <h2>6. Accessibility &amp; Vulnerability Disclosure</h2>
+                <h2>6. Website Terms &amp; External Links</h2>
+                <p>
+                  This website is provided &ldquo;as is&rdquo; as a personal
+                  portfolio and technical showcase without warranties of
+                  uninterrupted availability. External links (such as GitHub,
+                  LinkedIn, and email providers) lead to third-party services
+                  governed by their own terms and privacy policies.
+                </p>
+              </article>
+
+              <article className={styles.block}>
+                <h2>7. Accessibility &amp; Vulnerability Disclosure</h2>
                 <p>
                   This site is designed with WCAG 2.2 AA practices in mind,
                   including keyboard navigation, visible focus states, high text
-                  contrast, and <code>prefers-reduced-motion</code> support. If you
-                  discover an accessibility barrier or a security issue, please
-                  report it responsibly to{' '}
+                  contrast, and <code>prefers-reduced-motion</code> support. No
+                  formal third-party accessibility or compliance certification
+                  (such as GDPR, ISO, or SOC 2) is claimed. If you discover an
+                  accessibility barrier or a security issue, please report it
+                  responsibly to{' '}
                   <a href="mailto:dharshit1909@gmail.com" style={{ fontWeight: 600 }}>
                     dharshit1909@gmail.com
                   </a>
@@ -127,13 +144,16 @@ export default function LegalPage() {
 
             <aside className={styles.colAside}>
               <div className={styles.asideCard} data-obsidian-surface="card">
-                <span className="editorial-label">Contact</span>
+                <span className="editorial-label">Contact &amp; Status</span>
                 <p style={{ marginTop: '12px', fontSize: '15px', lineHeight: 1.6 }}>
                   <strong>Harshit Dwivedi</strong>
                   <br />
                   Independent Developer · India
                   <br />
                   <a href="mailto:dharshit1909@gmail.com">dharshit1909@gmail.com</a>
+                </p>
+                <p style={{ margin: '12px 0 0', fontSize: '13px', color: 'var(--text-light-section-secondary)' }}>
+                  Last updated: December 27, 2026
                 </p>
               </div>
             </aside>
