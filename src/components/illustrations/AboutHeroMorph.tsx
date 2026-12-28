@@ -25,7 +25,7 @@ interface LatticeCell {
   delay: number;
 }
 
-const MORPH_DURATION_SEC = 0.62;
+const MORPH_DURATION_SEC = 0.95;
 
 function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -345,11 +345,9 @@ export default function AboutHeroMorph() {
 
       {/* Layer 1: Oversized Harshit Dwivedi. heading — behind portrait, above shimmer */}
       <div className={styles.titleLayer}>
-        <div className={styles.revealLine}>
-          <h1 className={`h1-hero ${styles.heroTitle} ${styles.revealItem} ${styles.revealDelay1}`}>
-            Harshit Dwivedi.
-          </h1>
-        </div>
+        <h1 className={`h1-hero ${styles.heroTitle} ${styles.enterTitle}`}>
+          Harshit Dwivedi.
+        </h1>
       </div>
 
       {/* Layer 2: Flipped side-profile halftone dot portrait morphing smoothly in 2D to front face */}
@@ -364,22 +362,18 @@ export default function AboutHeroMorph() {
 
       {/* Layer 3: Editorial label (top-right) & Independent Developer subtitle (centered above portrait) */}
       <div className={`container ${styles.foregroundTop}`}>
-        <div className={styles.revealLine}>
-          <span
-            className={`editorial-label ${styles.revealItem}`}
-            style={{ color: 'var(--accent-lime)' }}
-          >
-            Professional Profile
-          </span>
-        </div>
+        <span
+          className={`editorial-label ${styles.enterLabel}`}
+          style={{ color: 'var(--accent-lime)' }}
+        >
+          Professional Profile
+        </span>
       </div>
 
       <div className={`container ${styles.foregroundBottom}`}>
-        <div className={styles.revealLine}>
-          <p className={`${styles.subtitle} ${styles.revealItem} ${styles.revealDelay2}`}>
-            Independent Developer
-          </p>
-        </div>
+        <p className={`${styles.subtitle} ${styles.enterSubtitle}`}>
+          Independent Developer
+        </p>
       </div>
     </section>
   );
