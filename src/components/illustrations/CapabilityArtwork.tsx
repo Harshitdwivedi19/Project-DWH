@@ -87,11 +87,16 @@ export default function CapabilityArtwork() {
   const prevNodeRect = useRef<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
-    const idx = BREAKPOINTS.indexOf(bp);
-    const el = bpBtnRefs.current[idx];
-    if (el) {
-      setBpIndicator({ left: el.offsetLeft, width: el.offsetWidth });
-    }
+    const syncBp = () => {
+      const idx = BREAKPOINTS.indexOf(bp);
+      const el = bpBtnRefs.current[idx];
+      if (el) {
+        setBpIndicator({ left: el.offsetLeft, width: el.offsetWidth });
+      }
+    };
+    syncBp();
+    window.addEventListener('resize', syncBp);
+    return () => window.removeEventListener('resize', syncBp);
   }, [bp]);
 
   useEffect(() => {
@@ -137,6 +142,19 @@ export default function CapabilityArtwork() {
         fill: 'forwards',
       }
     );
+  }, [activeNode]);
+
+  useEffect(() => {
+    const syncNode = () => {
+      const btn = nodeBtnRefs.current[activeNode];
+      const ind = nodeIndicatorRef.current;
+      if (!btn || !ind) return;
+      ind.style.width = `${btn.offsetWidth}px`;
+      ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+      prevNodeRect.current = { left: btn.offsetLeft, width: btn.offsetWidth };
+    };
+    window.addEventListener('resize', syncNode);
+    return () => window.removeEventListener('resize', syncNode);
   }, [activeNode]);
 
   useEffect(() => {

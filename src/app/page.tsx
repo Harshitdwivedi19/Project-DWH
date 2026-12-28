@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import BinaryPortraits from '../components/illustrations/BinaryPortraits';
 import Morph3DGlyphs from '../components/illustrations/Morph3DGlyphs';
@@ -5,11 +6,58 @@ import CapabilityArtwork from '../components/illustrations/CapabilityArtwork';
 import Marquee from '../components/sections/Marquee';
 import ExpertiseAccordion from '../components/sections/ExpertiseAccordion';
 import ContactSection from '../components/sections/ContactSection';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  serializeJsonLd,
+} from '../lib/site';
 import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: DEFAULT_TITLE,
+  },
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+};
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${absoluteUrl('/')}/#webpage`,
+  url: SITE_URL,
+  name: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#person` },
+};
 
 export default function HomePage() {
   return (
     <main className="page-transition">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
+      />
       {/* 1. Asymmetric Hero */}
       <section className={`surface-dark ${styles.hero}`} id="home" data-obsidian-surface="section">
         <div className="container">

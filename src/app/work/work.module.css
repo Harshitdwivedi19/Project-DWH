@@ -220,3 +220,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .showcase,
+  .moreProjects {
+    padding-block: var(--space-8);
+  }
+
+  .projectCard,
+  .illustrationBox {
+    padding: var(--space-3);
+  }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}

@@ -1,13 +1,36 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactSection from '../../components/sections/ContactSection';
+import {
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  serializeJsonLd,
+} from '../../lib/site';
 import styles from './work.module.css';
 
+const WORK_TITLE = 'Work';
+const WORK_DESCRIPTION =
+  'Selected experience and engineering projects by Harshit Dwivedi across machine learning, natural language processing, computer vision, data analysis, and web systems.';
+const WORK_URL = absoluteUrl('/work');
+
 export const metadata: Metadata = {
-  title: 'Work',
-  description:
-    'Selected experience and engineering projects by Harshit Dwivedi across machine learning, data analysis, and software development.',
+  title: WORK_TITLE,
+  description: WORK_DESCRIPTION,
   alternates: { canonical: '/work' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: WORK_URL,
+    siteName: SITE_NAME,
+    title: `${WORK_TITLE} | ${SITE_NAME} — Harshit Dwivedi`,
+    description: WORK_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${WORK_TITLE} | ${SITE_NAME} — Harshit Dwivedi`,
+    description: WORK_DESCRIPTION,
+  },
 };
 
 const EXPERIENCE = [
@@ -85,9 +108,50 @@ const PROJECTS = [
   },
 ];
 
+const workJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${WORK_URL}#collectionpage`,
+      url: WORK_URL,
+      name: `${WORK_TITLE} | ${SITE_NAME} — Harshit Dwivedi`,
+      description: WORK_DESCRIPTION,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#person` },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: PROJECTS.map((proj, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: proj.title,
+            description: proj.summary,
+            url: proj.href,
+            author: { '@id': `${SITE_URL}/#person` },
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: WORK_URL },
+      ],
+    },
+  ],
+};
+
 export default function WorkPage() {
   return (
     <main className="page-transition">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(workJsonLd) }}
+      />
       <section className={`surface-dark ${styles.hero}`} data-obsidian-surface="section">
         <div className="container">
           <span className="editorial-label" style={{ color: 'var(--accent-lime)' }}>

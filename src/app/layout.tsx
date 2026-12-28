@@ -4,7 +4,20 @@ import { Space_Grotesk, Instrument_Serif, Inter } from 'next/font/google';
 import Header from '../components/navigation/Header';
 import Footer from '../components/layout/Footer';
 import RevealObserver from '../components/transitions/RevealObserver';
+import PageTransition from '../components/transitions/PageTransition';
 import ObsidianLoader from '../components/obsidian/ObsidianLoader';
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  PERSON_EMAIL,
+  PERSON_GITHUB,
+  PERSON_LINKEDIN,
+  PERSON_NAME,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  serializeJsonLd,
+} from '../lib/site';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -29,16 +42,44 @@ const inter = Inter({
   display: 'swap',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dwh-tech-preview.vercel.app';
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: 'DWH — Harshit Dwivedi | Independent Developer',
-    template: '%s | DWH — Harshit Dwivedi',
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME} — ${PERSON_NAME}`,
   },
-  description:
-    'Portfolio of Harshit Dwivedi (DWH), an independent developer based in India building digital experiences, software systems, and intelligent automation.',
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    'Harshit Dwivedi',
+    'DWH',
+    'Independent Developer',
+    'Software Developer India',
+    'Data Scientist',
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Natural Language Processing',
+    'Computer Vision',
+    'Web Development',
+    'Intelligent Automation',
+  ],
+  authors: [{ name: PERSON_NAME, url: SITE_URL }],
+  creator: PERSON_NAME,
+  publisher: PERSON_NAME,
+  formatDetection: {
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   alternates: {
     canonical: '/',
   },
@@ -46,25 +87,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: SITE_URL,
-    siteName: 'DWH',
-    title: 'DWH — Harshit Dwivedi | Independent Developer',
-    description:
-      'Building digital experiences with curiosity, creativity and code. Independent developer based in India.',
-    images: [
-      {
-        url: '/me1-binary.png',
-        width: 1600,
-        height: 1600,
-        alt: 'Binary portrait artwork of Harshit Dwivedi',
-      },
-    ],
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DWH — Harshit Dwivedi | Independent Developer',
-    description:
-      'Building digital experiences with curiosity, creativity and code.',
-    images: ['/me1-binary.png'],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
 };
 
@@ -74,21 +104,61 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const personJsonLd = {
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Harshit Dwivedi',
-  alternateName: 'DWH',
-  jobTitle: 'Independent Developer',
-  url: SITE_URL,
-  email: 'mailto:dharshit1909@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'IN',
-  },
-  sameAs: [
-    'https://github.com/Harshitdwivedi19',
-    'https://www.linkedin.com/in/harshitdwivedi095/',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: `${PERSON_NAME} — Portfolio`,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: PERSON_NAME,
+      alternateName: SITE_NAME,
+      jobTitle: 'Independent Developer',
+      description: DEFAULT_DESCRIPTION,
+      url: SITE_URL,
+      image: absoluteUrl('/me1-binary.png'),
+      email: `mailto:${PERSON_EMAIL}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'IN',
+      },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Chandigarh University',
+        },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Panipat Institute of Engineering and Technology',
+        },
+      ],
+      knowsLanguage: ['English', 'Hindi'],
+      knowsAbout: [
+        'Python',
+        'Scikit-Learn',
+        'NumPy',
+        'SQL',
+        'MySQL',
+        'Power BI',
+        'C++',
+        'Machine Learning',
+        'Natural Language Processing',
+        'Computer Vision',
+        'Explainable AI',
+        'Web Development',
+        'Intelligent Automation',
+      ],
+      sameAs: [PERSON_GITHUB, PERSON_LINKEDIN],
+    },
   ],
 };
 
@@ -104,10 +174,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }}
         />
         <Header />
         <RevealObserver />
+        <PageTransition />
         <div id="world">
           {children}
         </div>

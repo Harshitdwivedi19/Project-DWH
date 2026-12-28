@@ -1,0 +1,184 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(420px, 60svh, 620px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+/* Layer 0: Shimmer background */
+.shimmer {
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 60% 48%, rgba(200, 243, 107, 0.16), transparent 48%),
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.05) 46%,
+      rgba(200, 243, 107, 0.09) 50%,
+      rgba(255, 255, 255, 0.04) 54%,
+      transparent 70%
+    );
+  animation: bgShimmer 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bgShimmer {
+  0%,
+  100% {
+    transform: translate(-10%, -4%) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(10%, 4%) rotate(5deg);
+    opacity: 0.85;
+  }
+}
+
+/* Layer 1: Oversized display name — behind portrait, above shimmer */
+.titleLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(4px, 1vw, 16px);
+  pointer-events: none;
+}
+
+.revealLine {
+  overflow: hidden;
+}
+
+.revealItem {
+  display: block;
+  animation: lineRise 700ms var(--ease-editorial) both;
+}
+
+.revealDelay1 {
+  animation-delay: 80ms;
+}
+
+.revealDelay2 {
+  animation-delay: 180ms;
+}
+
+@keyframes lineRise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(3rem, 13.2vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: rgba(240, 242, 238, 0.88);
+  text-align: center;
+}
+
+/* Layer 2: Flipped side-profile halftone dot portrait — centered across hero */
+.portraitStage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 2;
+  pointer-events: none;
+  animation: portraitSettle 760ms var(--ease-editorial) 110ms both;
+}
+
+@keyframes portraitSettle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portraitCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Layer 3: Editorial label (top-right) & Independent Developer subtitle (centered above portrait) */
+.foregroundTop,
+.foregroundBottom {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.foregroundTop {
+  text-align: right;
+}
+
+.foregroundBottom {
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  color: var(--accent-lime);
+  text-shadow: 0 2px 24px rgba(17, 19, 24, 0.82);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: clamp(380px, 52svh, 520px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    min-height: clamp(420px, 68svh, 540px);
+    padding-block: var(--space-4) var(--space-4);
+  }
+
+  .heroTitle {
+    font-size: clamp(3.1rem, 17vw, 4.75rem);
+    white-space: normal;
+    line-height: 0.94;
+  }
+
+  .portraitStage {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+
+  .subtitle {
+    font-size: clamp(1.625rem, 7vw, 2.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .revealItem,
+  .portraitStage {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -112,3 +112,21 @@
 .phaseActive:hover {
   color: var(--text-dark-primary);
 }
+
+@media (max-width: 520px) {
+  .phaseBar {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: space-between;
+  }
+
+  .phaseItem {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 6px 10px;
+    text-align: center;
+  }
+}

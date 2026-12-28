@@ -55,3 +55,23 @@
     gap: var(--space-4);
   }
 }
+
+@media (max-width: 520px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .emailLink {
+    font-size: clamp(1.125rem, 5.4vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .actions > a,
+  .actions > button {
+    flex: 1 1 auto;
+  }
+}

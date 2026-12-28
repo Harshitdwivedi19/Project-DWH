@@ -1,13 +1,22 @@
 import type { MetadataRoute } from 'next';
+import { LAST_MODIFIED, absoluteUrl } from '../lib/site';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dwh-tech-preview.vercel.app';
+const ROUTES: Array<{
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  priority: number;
+}> = [
+  { path: '/', changeFrequency: 'weekly', priority: 1 },
+  { path: '/work', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/about', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/legal', changeFrequency: 'yearly', priority: 0.4 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', '/work', '/about', '/legal'];
-  return routes.map((route) => ({
-    url: `${BASE_URL}${route}`,
-    lastModified: new Date('2026-12-27'),
-    changeFrequency: route === '' ? 'weekly' : 'monthly',
-    priority: route === '' ? 1 : 0.8,
+  return ROUTES.map((route) => ({
+    url: absoluteUrl(route.path),
+    lastModified: LAST_MODIFIED,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }

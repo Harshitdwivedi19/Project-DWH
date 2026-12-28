@@ -1,17 +1,68 @@
 import type { Metadata } from 'next';
 import ObsidianResetControl from '../../components/sections/ObsidianResetControl';
+import {
+  PERSON_NAME,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  serializeJsonLd,
+} from '../../lib/site';
 import styles from './legal.module.css';
 
+const LEGAL_TITLE = 'Legal & Compliance';
+const LEGAL_DESCRIPTION =
+  'Privacy practices, local storage disclosure, AI transparency, licensing, and website terms for DWH (Harshit Dwivedi).';
+const LEGAL_URL = absoluteUrl('/legal');
+
 export const metadata: Metadata = {
-  title: 'Legal & Compliance',
-  description:
-    'Privacy practices, local storage disclosure, website terms, and AI transparency for DWH (Harshit Dwivedi).',
+  title: LEGAL_TITLE,
+  description: LEGAL_DESCRIPTION,
   alternates: { canonical: '/legal' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: LEGAL_URL,
+    siteName: SITE_NAME,
+    title: `${LEGAL_TITLE} | ${SITE_NAME} — ${PERSON_NAME}`,
+    description: LEGAL_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${LEGAL_TITLE} | ${SITE_NAME} — ${PERSON_NAME}`,
+    description: LEGAL_DESCRIPTION,
+  },
+};
+
+const legalJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${LEGAL_URL}#webpage`,
+      url: LEGAL_URL,
+      name: `${LEGAL_TITLE} | ${SITE_NAME} — ${PERSON_NAME}`,
+      description: LEGAL_DESCRIPTION,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Legal & Compliance', item: LEGAL_URL },
+      ],
+    },
+  ],
 };
 
 export default function LegalPage() {
   return (
     <main className="page-transition">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(legalJsonLd) }}
+      />
       <section className={`surface-dark ${styles.hero}`} data-obsidian-surface="section">
         <div className="container">
           <span className="editorial-label" style={{ color: 'var(--accent-lime)' }}>

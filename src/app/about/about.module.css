@@ -6,16 +6,27 @@
 .heroGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-6);
+  gap: clamp(16px, 3vw, 48px);
   align-items: center;
 }
 
 .heroText {
   grid-column: 1 / 8;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin-top: 16px;
+  font-size: clamp(1.75rem, 5vw, 6rem);
+  white-space: nowrap;
 }
 
 .heroPortrait {
   grid-column: 8 / 13;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .subtitle {
@@ -175,11 +186,6 @@
 }
 
 @media (max-width: 900px) {
-  .heroText,
-  .heroPortrait {
-    grid-column: 1 / -1;
-  }
-
   .profileGrid {
     grid-template-columns: 1fr;
     gap: var(--space-4);
@@ -198,5 +204,27 @@
 
   .skillGroups {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .heroText,
+  .heroPortrait {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.75rem, 12vw, 3.5rem);
+    white-space: normal;
+  }
+
+  .heroPortrait {
+    justify-content: center;
   }
 }
