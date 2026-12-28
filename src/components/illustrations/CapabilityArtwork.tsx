@@ -84,6 +84,7 @@ export default function CapabilityArtwork() {
   const [activeNode, setActiveNode] = useState<SystemNode>('policy');
   const nodeBtnRefs = useRef<Partial<Record<SystemNode, HTMLButtonElement | null>>>({});
   const nodeIndicatorRef = useRef<HTMLSpanElement>(null);
+  const nodeAnimRef = useRef<Animation | null>(null);
   const prevNodeRect = useRef<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
@@ -95,8 +96,14 @@ export default function CapabilityArtwork() {
       }
     };
     syncBp();
+    const container = bpBtnRefs.current[0]?.parentElement;
+    const ro = container ? new ResizeObserver(syncBp) : null;
+    if (container && ro) ro.observe(container);
     window.addEventListener('resize', syncBp);
-    return () => window.removeEventListener('resize', syncBp);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', syncBp);
+    };
   }, [bp]);
 
   useEffect(() => {
@@ -109,6 +116,10 @@ export default function CapabilityArtwork() {
     const prev = prevNodeRect.current;
     prevNodeRect.current = { left: nextLeft, width: nextWidth };
 
+    // Cancel any previous WAAPI animation so inline styles are never overridden
+    nodeAnimRef.current?.cancel();
+    nodeAnimRef.current = null;
+
     ind.style.width = `${nextWidth}px`;
     ind.style.transform = `translateX(${nextLeft}px)`;
 
@@ -120,7 +131,9 @@ export default function CapabilityArtwork() {
     const midX = (prev.left + nextLeft) * 0.5;
     const midW = (prev.width + nextWidth) * 0.5;
 
-    ind.animate(
+    // Use fill: 'none' so once the jump lands, inline styles own position/width
+    // and remain 100% responsive to any subsequent container or viewport resize.
+    const anim = ind.animate(
       [
         {
           transform: `translate(${prev.left}px, 0px) scale(1)`,
@@ -139,9 +152,13 @@ export default function CapabilityArtwork() {
       {
         duration: 620,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        fill: 'forwards',
+        fill: 'none',
       }
     );
+    nodeAnimRef.current = anim;
+    anim.onfinish = () => {
+      if (nodeAnimRef.current === anim) nodeAnimRef.current = null;
+    };
   }, [activeNode]);
 
   useEffect(() => {
@@ -149,12 +166,20 @@ export default function CapabilityArtwork() {
       const btn = nodeBtnRefs.current[activeNode];
       const ind = nodeIndicatorRef.current;
       if (!btn || !ind) return;
+      nodeAnimRef.current?.cancel();
+      nodeAnimRef.current = null;
       ind.style.width = `${btn.offsetWidth}px`;
       ind.style.transform = `translateX(${btn.offsetLeft}px)`;
       prevNodeRect.current = { left: btn.offsetLeft, width: btn.offsetWidth };
     };
+    const container = nodeIndicatorRef.current?.parentElement;
+    const ro = container ? new ResizeObserver(syncNode) : null;
+    if (container && ro) ro.observe(container);
     window.addEventListener('resize', syncNode);
-    return () => window.removeEventListener('resize', syncNode);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', syncNode);
+    };
   }, [activeNode]);
 
   useEffect(() => {

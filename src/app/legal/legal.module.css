@@ -51,9 +51,14 @@
 }
 
 @media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
   .colMain,
   .colAside {
     grid-column: 1 / -1;
+    min-width: 0;
   }
 }
 

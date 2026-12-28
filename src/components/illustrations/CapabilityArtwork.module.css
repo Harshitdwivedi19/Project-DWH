@@ -95,12 +95,13 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  max-width: 100%;
+  gap: 3px;
   padding: 3px;
   border: 1px solid var(--border-dark);
   border-radius: 6px;
   background-color: var(--bg-dark-secondary);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   overflow: visible;
 }
 
@@ -120,6 +121,9 @@
   z-index: 2;
   border-color: transparent;
   color: var(--text-dark-section-secondary);
+  white-space: nowrap;
+  padding: 6px clamp(7px, 0.9vw, 12px);
+  font-size: clamp(10.5px, 0.85vw, 12px);
 }
 
 .darkPillActive {
@@ -173,9 +177,16 @@
 }
 
 @media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
   .cardPrimary,
   .cardSecondary {
     grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
     margin-top: 0;
   }
 }
@@ -197,20 +208,20 @@
   .darkControls {
     width: 100%;
     max-width: 100%;
+    display: flex;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    justify-content: flex-start;
+    overflow: hidden;
+    gap: 2px;
   }
 
   .pill {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-width: 0;
     white-space: nowrap;
-    padding: 7px 10px;
-    font-size: 11px;
-    letter-spacing: 0.03em;
+    text-align: center;
+    padding: 7px clamp(4px, 1.8vw, 10px);
+    font-size: clamp(10px, 2.7vw, 11.5px);
+    letter-spacing: 0.02em;
   }
 
   .stage,

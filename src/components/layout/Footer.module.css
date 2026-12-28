@@ -207,9 +207,14 @@
     padding-block: var(--space-8) var(--space-4);
   }
 
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+
   .navCol,
   .linksCol {
     grid-column: 1 / -1;
+    min-width: 0;
     padding-top: 0;
   }
 

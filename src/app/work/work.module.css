@@ -208,11 +208,17 @@
 }
 
 @media (max-width: 900px) {
+  .projectHeader,
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
   .projectTitleCol,
   .projectMetaCol,
   .detailColLeft,
   .detailColRight {
     grid-column: 1 / -1;
+    min-width: 0;
   }
 
   .expGrid,

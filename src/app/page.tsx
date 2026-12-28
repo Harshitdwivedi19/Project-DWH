@@ -64,9 +64,7 @@ export default function HomePage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroText}>
               <div className={`editorial-label ${styles.identityLabel}`}>
-                <span>HARSHIT DWIVEDI</span>
-                <span>INDEPENDENT DEVELOPER</span>
-                <span>INDIA</span>
+                <span>One developer, end to end</span>
               </div>
 
               <h1 className="h1-hero">
